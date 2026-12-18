@@ -1,0 +1,33 @@
+{
+  "title": "Differential operators with commutator 1 attached to a polynomial, fold maps of the plane, and endomorphisms of the second Weyl algebra",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Maeda, Akihiro"
+    }
+  ],
+  "description": "<p>Paper (21 pages), Lean 4 formalization and verification scripts.</p><p>For a polynomial g of degree d we give differential operators P, Q with Laurent polynomial coefficients, of orders 2d and d(2d-1), with [P,Q]=1 (formalized in Lean 4 with Mathlib). When g has a simple root the pair gives injective, non-surjective endomorphisms of the second Weyl algebra under explicit conditions; for d=2 this is a reformulation of the construction of D. Kiselev (doi:10.5281/zenodo.24897505), and an example with d=3 over Q is verified by exact computation. A classical version applies to every polynomial map of the plane whose Jacobian determinant is a coordinate function and gives polynomial symplectic maps of affine 4-space that are not automorphisms; the core of the map of C. D. Long (arXiv:2608.23777) and the classical limit of Kiselev's endomorphism are two cases of one family. The pairs are explained by an exact WKB statement, which for w^k in place of w^2 gives pairs of (k-1)x(k-1) matrices with commutator 1.</p><p>Not refereed. Theorems 8.6, 9.3 and 10.2 are not formalized; they were checked by exact computation in the examples listed in the paper. Developed with the assistance of Claude (Anthropic).</p>",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Weyl algebra",
+    "Dixmier conjecture",
+    "Jacobian conjecture",
+    "string equation",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24897505",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2608.23777",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "notes": "The paper is licensed under CC BY 4.0; the source code (Lean files and scripts) under the MIT licence."
+}

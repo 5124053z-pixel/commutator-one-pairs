@@ -178,3 +178,8 @@ The mathematical text has not been refereed by a human expert.
   matrix pairs in the literature we consulted; the search was not exhaustive.
 
 The proofs, the computations and the formalization were developed with the assistance of Claude (Anthropic).
+
+## Licence
+
+The paper (`paper/`) is licensed under CC BY 4.0 (`LICENSE-PAPER`); the source code (Lean files and
+scripts) under the MIT licence (`LICENSE`).
