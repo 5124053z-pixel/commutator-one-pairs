@@ -1,0 +1,750 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[Commutator-one pairs, fold maps and endomorphisms of $A_2$]{Differential operators with commutator $1$ attached to a polynomial,\\ fold maps of the plane, and endomorphisms of the second Weyl algebra}
+\author{Akihiro Maeda}
+\date{19 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $g$ be a polynomial of degree $d\ge1$ over a field of characteristic zero. We give explicit
+ordinary differential operators $P$, $Q$ with Laurent polynomial coefficients, of orders $2d$ and
+$d(2d-1)$, such that $[P,Q]=1$. Here $P=W^2+\partial_z+\frac1{2z}$ with $W=z^{-1}g(\partial_z)$, and
+$Q=z+\sum_j h_j(\partial_z)\,W\,P^j$ where
+$\sum_jh_j(s)\lambda^j=2\int_0^1g'(\lambda+t^2(s-\lambda))\,dt$. For $d\ge2$ the orders have greatest
+common divisor $d$ and neither divides the other; $d=2$ gives orders $(4,6)$. The pairs are
+quantizations of a family of Laurent polynomial Jacobian pairs, one member of which appears in work
+of Guccione, Guccione and Valqui. The proof is a short computation in the algebra of additive
+endomorphisms of the operator algebra, in which right multiplication by $P$ plays the role of a
+spectral parameter. For $g=s^2$ we compute the
+connection in the spectral parameter and its characteristic curve at each base point: a family of
+plane quartics of genus $3$ which differs from the rational classical curve by one term. When $g$
+has a simple root, the pair gives rise to injective, non-surjective endomorphisms of the second
+Weyl algebra, under conditions that are solved by linear equations, first for the coefficients of
+$g$ and then for those of an auxiliary polynomial; for $d=2$ this recovers the recent construction of Kiselev, and we verify an example
+with $d=3$ over $\mathbb{Q}$ by exact computation. A classical version of the construction
+applies to every polynomial map of the plane whose Jacobian determinant is a coordinate function
+and gives polynomial symplectic maps of the affine four-space that are not automorphisms; the core
+of the map of Long and the classical limit of Kiselev's endomorphism are two cases of one family.
+Finally the pairs are explained by an exact WKB statement, which for $w^k$ in place of $w^2$ gives
+pairs of $(k-1)\times(k-1)$ matrices with commutator $1$. The identity $[P,Q]=1$ and the identity behind
+the fourth generator (deformations of $g$ are inner) have been formalized in Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $K$ be a field of characteristic zero. The equation
+\[
+  [P,Q]=PQ-QP=1
+\]
+for ordinary differential operators $P$, $Q$ is known as the \emph{string equation}. When the
+coefficients are polynomials it is the subject of the Dixmier conjecture for the first Weyl algebra
+\cite{Dixmier}. For coefficients that are formal power series, and coprime orders, the solutions
+were described by Schwarz \cite{Schwarz}. The case of non-coprime orders is less explored: the
+preprint of Zheglov \cite{Zheglov} treats formal power series coefficients for general orders, and
+Kiselev \cite{Kiselev} constructs formal pairs of orders $(6,9)$ and $(16,12)$. The matrix
+integral solutions known from two-dimensional gravity have one operator of order one at the initial
+point of the flows (see the introduction of \cite{AMSvM}).
+
+In this note the coefficients are Laurent polynomials, that is, we work in the ring
+$K[z,z^{-1}][\partial_z]$ of differential operators on the torus $\mathbb{G}_m$. We attach to every
+polynomial $g$ an explicit solution of the string equation with non-coprime orders.
+
+\begin{theorem}\label{thm:z}
+Let $g\in K[s]$ have degree $d\ge1$ and leading coefficient $a_d$. In $K[z,z^{-1}][\partial_z]$ put
+\[
+  W=z^{-1}g(\partial_z),\qquad P=W^2+\partial_z+\frac1{2z},\qquad
+  Q=z+\sum_{j=0}^{d-1}h_j(\partial_z)\,W\,P^j ,
+\]
+where the polynomials $h_j\in K[s]$ are defined by
+\begin{equation}\label{eq:h}
+  h(s,\lambda)=\sum_{j=0}^{d-1}h_j(s)\lambda^j=2\int_0^1g'\bigl(\lambda+t^2(s-\lambda)\bigr)\,dt
+  =\sum_{k=0}^{d-1}\frac{2(k+1)}{2k+1}\,\frac{g^{(k+1)}(\lambda)}{(k+1)!}\,(s-\lambda)^k .
+\end{equation}
+Then $[P,Q]=1$. The orders of $P$ and $Q$ are $2d$ and $d(2d-1)$, and their leading coefficients
+$a_d^2z^{-2}$ and $4^d\binom{2d}{d}^{-1}a_d^{2d}z^{1-2d}$ are units of $K[z,z^{-1}]$.
+\end{theorem}
+
+The orders are $(2,1)$, $(4,6)$, $(6,15)$, $(8,28)$, \dots; for $d\ge2$ the number
+$d(2d-1)/(2d)$ is not an integer, so neither order divides the other.
+
+\medskip\noindent\textbf{Examples.}
+For $g=s$: $Q=z+2W$. For $g=s^2+a$: $h=\frac43s+\frac83\lambda$ and
+\[
+  P=\bigl(z^{-1}(\partial_z^2+a)\bigr)^2+\partial_z+\frac1{2z},\qquad
+  Q=z+\tfrac43\,\partial_z\,W+\tfrac83\,W\,P .
+\]
+
+For $g=s^d$ the operator $W=z^{-1}\partial_z^{\,d}$ is a higher Airy operator (its eigenvalue
+equation is $\partial_z^{\,d}\psi=Ez\psi$), and $Q$ is a constant multiple of the differential part
+of the fractional power $P^{(2d-1)/2}$ (Section~\ref{sec:monomial}). This case was our starting
+point; it has a separate, longer proof by a different method, also formalized, which is kept in the
+companion text \cite{monomial}.
+
+We did not find these pairs in the literature we consulted; we make no claim of a complete survey
+(the search is recorded in the author's working notes). Since the coefficients are Laurent polynomials and not
+polynomials, the result has no direct bearing on the Dixmier conjecture for the first Weyl algebra.
+It does bear on the second Weyl algebra $A_2$: the pair for a quadratic $g$ with two simple roots
+is the pair of orders $(4,6)$ underlying Kiselev's proper self-embedding of $A_2$
+\cite{KiselevA2}, and in Section~\ref{sec:weyl2} we show that the same construction works for
+every $g$ with a simple root, under explicit conditions (Theorem~\ref{thm:weyl2}); this gives
+endomorphisms of $A_2$ built on pairs of orders $(2d,d(2d-1))$, verified by exact computation for
+$d=2$ and $d=3$. The Poisson analogue is
+elementary, and a Laurent polynomial Jacobian pair of degrees $(4,6)$ appears in
+\cite[Remark~2.7]{GGV}; it is the classical limit of our pair for $g=3s^2-\frac1{12}$
+(Section~\ref{sec:classical}).
+
+\subsection*{Method}
+Let $A$ be the operator algebra. In the ring $\End_K(A)$ the left multiplications $L_a$ commute
+with the right multiplication $\lambda=R_P$ by $P$. The element $U=L_{\partial}-\lambda$ commutes with
+$\lambda$ and satisfies $[U,L_z]=1$, so polynomials in $(\lambda,U)$ act on $A$, and
+$Q-z=h(L_\partial,\lambda)\cdot W$. The identity $[P,Q]=1$ then follows from one identity in
+$\End_K(A)$, Proposition~\ref{prop:core}, evaluated at $1\in A$. The formula for $Q$ was found from
+an explicit eigenfunction of $P$ (Section~\ref{sec:eigen}); that derivation is not needed for the
+proof.
+
+\subsection*{Formalization}
+Theorem~\ref{thm:main} below (the identity $[P,Q]=1$ in an abstract algebra) is formalized in
+Lean~4 using Mathlib \cite{mathlib}; see Section~\ref{sec:lean} for the precise statement and for
+what is not covered. The proof in Section~\ref{sec:proof} follows the formalization.
+
+\section{Statement in an abstract algebra}\label{sec:setting}
+
+Let $A$ be a $K$-algebra with elements $D$, $z$, $c$ such that
+\begin{equation}\label{eq:rel}
+  zc=cz=1,\qquad Dz=zD+1 .
+\end{equation}
+The model is $A=K[z,z^{-1}][\partial_z]$ with $D=\partial_z$, $c=z^{-1}$. For a polynomial $p$ write
+$p^{[m]}=p^{(m)}/m!$ for its Hasse derivatives, so that
+$p(\lambda+u)=\sum_mp^{[m]}(\lambda)u^m$.
+
+\begin{theorem}\label{thm:main}
+Let $g\in K[s]$ and put
+\[
+  W=c\,g(D),\qquad P=W^2+D+\tfrac12c,\qquad \ad(x)=Dx-xP\quad(x\in A),
+\]
+\begin{equation}\label{eq:Q}
+  Q=z+\sum_{k=0}^{\deg g-1}\frac{2(k+1)}{2k+1}\;\ad^k(W)\;g^{[k+1]}(P).
+\end{equation}
+Then $PQ-QP=1$.
+\end{theorem}
+
+The two descriptions of $Q$ agree: by \eqref{eq:h}, $h(s,\lambda)=\sum_kb_k\,g^{[k+1]}(\lambda)(s-\lambda)^k$
+with $b_k=\frac{2(k+1)}{2k+1}$, and if every monomial $s^i\lambda^j$ is read as $x\mapsto D^ixP^j$
+then $(s-\lambda)^k$ becomes $\ad^k$ and $h$ becomes $x\mapsto\sum_jh_j(D)\,x\,P^j$.
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+\subsection{Polynomials in $(\lambda,U)$}
+Let $B=\End_K(A)$, let $L_a\in B$ be left multiplication by $a\in A$ and let $\lambda=R_P\in B$ be
+right multiplication by $P$. Then $a\mapsto L_a$ is a homomorphism of $K$-algebras, and $\lambda$
+commutes with every $L_a$. Put
+\[
+  U=L_D-\lambda,\qquad\text{so that}\qquad U(x)=Dx-xP=\ad(x).
+\]
+The elements $\lambda$ and $U$ commute, hence there is a ring homomorphism
+\[
+  \phi:K[\lambda][u]\longrightarrow B,\qquad \lambda\mapsto\lambda,\quad u\mapsto U .
+\]
+Its image is commutative. From \eqref{eq:rel}, $UL_z=L_zU+1$ and $\lambda L_z=L_z\lambda$, and
+therefore, by induction on the degree in $u$,
+\begin{equation}\label{eq:der}
+  \phi(p)\,L_z=L_z\,\phi(p)+\phi(\partial_up)\qquad(p\in K[\lambda][u]).
+\end{equation}
+
+\subsection{The polynomials $G$ and $H$}
+Define $G,H\in K[\lambda][u]$ by
+\[
+  G(u)=g(\lambda+u)=\sum_{m\ge0}g^{[m]}(\lambda)\,u^m,\qquad
+  H(u)=\sum_{k\ge0}\frac{2(k+1)}{2k+1}\,g^{[k+1]}(\lambda)\,u^k .
+\]
+Comparing coefficients of $u^k$ gives $(2k+1)H_k=2(k+1)G_{k+1}$, that is,
+\begin{equation}\label{eq:A}
+  H=2\,\partial_uG-2u\,\partial_uH,\qquad\text{and by differentiation}\qquad
+  2u\,\partial_u^2H=2\,\partial_u^2G-3\,\partial_uH .
+\end{equation}
+Since $U+\lambda=L_D$, Taylor's formula gives $\phi(G)=g(L_D)=L_{g(D)}$ and likewise
+$\phi(\partial_uG)=L_{g'(D)}$.
+
+\subsection{The core identity}
+Write $z$, $c$ for $L_z$, $L_c$ and
+\[
+  g_0=\phi(G),\quad g_1=\phi(\partial_uG),\quad g_2=\phi(\partial_u^2G),\qquad
+  h_0=\phi(H),\quad h_1=\phi(\partial_uH),\quad h_2=\phi(\partial_u^2H).
+\]
+These six elements and $U$ commute with each other. By \eqref{eq:der} and \eqref{eq:A},
+\begin{gather}
+  g_0z=zg_0+g_1,\quad g_1z=zg_1+g_2,\quad h_0z=zh_0+h_1,\quad h_1z=zh_1+h_2,\quad Uz=zU+1,
+  \label{eq:z}\\
+  h_0=2g_1-2Uh_1,\qquad 2Uh_2=2g_2-3h_1 .\label{eq:AB}
+\end{gather}
+Multiplying the relations \eqref{eq:z} by $c$ on both sides gives
+\begin{equation}\label{eq:c}
+  c\,a=a\,c+c\,a'c\quad\text{for }(a,a')\in\{(g_0,g_1),(g_1,g_2),(h_0,h_1),(h_1,h_2)\},\qquad cU=Uc+c^2 .
+\end{equation}
+
+\begin{proposition}\label{prop:core}
+Let $\mathcal W=cg_0$, $\mathcal W_1=cg_1$ and $T=2U+c+2\mathcal W^2$. Then
+\[
+  T\,(h_0\mathcal W)+2(\mathcal W\mathcal W_1+\mathcal W_1\mathcal W)=Y\,T,\qquad
+  Y=h_0\mathcal W+\mathcal Wc\,h_1+c\,h_1\mathcal W .
+\]
+\end{proposition}
+
+\begin{proof}
+All computations use only \eqref{eq:AB}, \eqref{eq:c} and the commutativity of
+$g_0,g_1,g_2,h_0,h_1,h_2,U$ among themselves.
+
+\emph{Step 1.} By \eqref{eq:c}, $[\mathcal W,h_0]=[c,h_0]g_0=c\,h_1\mathcal W$, hence
+$[\mathcal W^2,h_0]\mathcal W=(\mathcal Wc\,h_1+c\,h_1\mathcal W)\mathcal W^2$ and
+\[
+  T(h_0\mathcal W)-YT=[\,2U+c,\;h_0\mathcal W\,]-(\mathcal Wc\,h_1+c\,h_1\mathcal W)(2U+c).
+\]
+
+\emph{Step 2.} Again by \eqref{eq:c}: $[U,h_0]=0$, $[c,h_0]=c\,h_1c$, $[U,\mathcal W]=-c\,\mathcal W$
+and $[c,\mathcal W]=c\,\mathcal W_1c$. So $[2U+c,h_0\mathcal W]=c\,h_1c\,\mathcal W-2h_0c\,\mathcal W+h_0c\,\mathcal W_1c$,
+and the proposition is equivalent to $E=0$, where
+\[
+  E=c\,h_1c\,\mathcal W-2h_0c\,\mathcal W+h_0c\,\mathcal W_1c
+    -(\mathcal Wc\,h_1+c\,h_1\mathcal W)(2U+c)+2\mathcal W\mathcal W_1+2\mathcal W_1\mathcal W .
+\]
+
+\emph{Step 3.} Using $h_0c=c\,h_0-c\,h_1c$ we get $E=c\,S$ with
+\[
+  S=3h_1c^2g_0-2h_0cg_0+h_0cg_1c-h_1c^2g_1c-(g_0ch_1+h_1cg_0)(2U+c)+2g_0cg_1+2g_1cg_0 .
+\]
+
+\emph{Step 4.} Substitute $h_0=2g_1-2Uh_1$ and move $U$ to the left with
+$h_1cg_0U=Uh_1cg_0+h_1c^2g_0$ and $g_0ch_1U=Ug_0ch_1+g_0c^2h_1$:
+\begin{align*}
+  S={}&h_1c^2g_0+2U(h_1cg_0-g_0ch_1)-2g_0c^2h_1-g_0ch_1c-h_1cg_0c\\
+   &+2(g_0cg_1-g_1cg_0)+2g_1cg_1c-2Uh_1cg_1c-h_1c^2g_1c .
+\end{align*}
+By \eqref{eq:c}, $g_0cg_1-g_1cg_0=(g_0cg_2-g_1cg_1)c$ and
+$h_1cg_0-g_0ch_1=(h_1cg_1-g_0ch_2)c$, which gives
+\[
+  S=h_1c^2g_0-2Ug_0ch_2c-2g_0c^2h_1-g_0ch_1c-h_1cg_0c+2g_0cg_2c-h_1c^2g_1c .
+\]
+Next $2Ug_0ch_2c=g_0c\,(2Uh_2)\,c-2g_0c^2h_2c=g_0c(2g_2-3h_1)c-2g_0c^2h_2c$, so
+\[
+  S=h_1\bigl(c^2g_0-cg_0c-c^2g_1c\bigr)+2g_0\bigl(ch_1c+c^2h_2c-c^2h_1\bigr).
+\]
+Both brackets vanish by \eqref{eq:c}, applied to $(g_0,g_1)$ and to $(h_1,h_2)$.
+\end{proof}
+
+\subsection{Evaluation at $1$}
+Since $\phi(G)=L_{g(D)}$ we have $\mathcal W=L_W$, and $2P=2W^2+2D+c$ gives
+\[
+  T(x)=2(Dx-xP)+cx+2W^2x=2(Px-xP)\qquad(x\in A).
+\]
+In particular $T(1)=0$. Let $R=(h_0\mathcal W)(1)=h_0(W)$. Since
+$h_0=\sum_kb_k\,g^{[k+1]}(\lambda)\,U^k$, $U^k(W)=\ad^k(W)$ and $p(\lambda)(x)=x\,p(P)$, we get
+$R=Q-z$ with $Q$ as in \eqref{eq:Q}. Put $w=(\mathcal W\mathcal W_1+\mathcal W_1\mathcal W)(1)\in A$.
+Applying Proposition~\ref{prop:core} to $1\in A$ gives
+\[
+  2(PR-RP)+2w=Y(T(1))=0 .
+\]
+On the other hand \eqref{eq:z} gives $\mathcal Wz=z\mathcal W+\mathcal W_1$, hence
+$Tz=zT+2+2(\mathcal W\mathcal W_1+\mathcal W_1\mathcal W)$ in $B$, and evaluating at $1$,
+\[
+  2(Pz-zP)=2+2w .
+\]
+Adding the two equations, $2\,[P,z+R]=2$, that is, $[P,Q]=1$. \qed
+
+\section{Orders, and the case \texorpdfstring{$g=s^d$}{g = s\textasciicircum d}}\label{sec:monomial}
+
+\subsection{Orders}\label{sec:orders}
+Let $A=K[z,z^{-1}][\partial_z]$ and let $\deg g=d\ge1$ with leading coefficient $a_d$. Denote by
+$\sigma(X)$ the principal symbol of $X$, an element of $K[z,z^{-1}][\zeta]$ homogeneous in $\zeta$;
+symbols are multiplicative. Then $\sigma(W)=\omega:=a_dz^{-1}\zeta^d$ and $\sigma(P)=\omega^2$
+(order $2d$). If $x$ has order $m$ then $\ad(x)=\partial_zx-xP$ has order $m+2d$ and symbol
+$-\sigma(x)\omega^2$. Hence $\ad^k(W)\,g^{[k+1]}(P)$ has order $d+2dk+2d(d-k-1)=d(2d-1)$ for every
+$k$, with symbol $(-1)^k\binom{d}{k+1}a_d\,\omega^{2d-1}$. The sum of these symbols with the weights
+of \eqref{eq:Q} is $a_d\,\omega^{2d-1}$ times
+\[
+  \sum_{k=0}^{d-1}\frac{2(k+1)}{2k+1}(-1)^k\binom{d}{k+1}
+  =2d\int_0^1(1-t^2)^{d-1}\,dt=\frac{(2d)!!}{(2d-1)!!}=\frac{4^d}{\binom{2d}{d}}\ne0 .
+\]
+So $Q$ has order $d(2d-1)$ and leading coefficient $4^d\binom{2d}{d}^{-1}a_d^{2d}z^{1-2d}$. Together
+with Theorem~\ref{thm:main} this proves Theorem~\ref{thm:z}.
+
+\subsection{Uniqueness}\label{sec:unique}
+Let $K'\supseteq K$ be a finite extension containing a $d$-th root of $a_d$, let
+$F=K'[z^{1/d},z^{-1/d}]$, and let $E=F((\partial_z^{-1}))$ be the ring of formal pseudo-differential
+operators with coefficients in $F$. The constants of $F$ are $K'$, and the leading coefficient
+$a_d^2z^{-2}$ of $P$ is the $2d$-th power of the unit $\rho=a_d^{1/d}z^{-1/d}$ of $F$. Hence there is
+a unique $R\in E$ of order one with leading coefficient $\rho$ and $R^{2d}=P$, and the usual argument
+shows the following: if $X\in E$ has order $m$, then
+\begin{equation}\label{eq:schur}
+  \operatorname{ord}[P,X]<m+2d-1\ \Longrightarrow\
+  \text{the leading coefficient of }X\text{ is }c\rho^m\text{ with }c\in K'.
+\end{equation}
+(The coefficient $f$ of $X$ at order $m$ satisfies $2d\,f'/f=m\,(z^{-2})'/z^{-2}$, so $f\rho^{-m}$
+is a constant.) In particular the centralizer of $P$ in $E$ is $K'((R^{-1}))$, which is commutative.
+
+\begin{proposition}\label{prop:unique}
+Let $g$ have degree $d\ge1$. The centralizer of $P$ in $K[z,z^{-1}][\partial_z]$ is $K[P]$.
+Consequently the differential operators $Q'$ with Laurent polynomial coefficients and $[P,Q']=1$
+are exactly the operators $Q+f(P)$ with $f\in K[s]$.
+\end{proposition}
+\begin{proof}
+Let $X\ne0$ be a differential operator commuting with $P$, of order $m$; write
+$X=\sum_{i\le m}c_iR^i$ with $c_i\in K'$, $c_m\neq0$. The map $\delta=[Q,\,\cdot\,]$ is a derivation
+of $E$ which preserves the centralizer of $P$ (Jacobi identity and $[P,Q]=1$). Since that
+centralizer is commutative, $2dR^{2d-1}\delta(R)=\delta(P)=-1$, so
+$\delta(R^i)=-\frac{i}{2d}R^{i-2d}$ and
+$\delta^j(X)=\sum_i c_i\prod_{l<j}\bigl(-\tfrac{i-2dl}{2d}\bigr)R^{i-2dj}$. If $2d\nmid m$ then for
+large $j$ this is a nonzero differential operator of negative order, which is absurd. So $m=2dn$,
+and comparing leading coefficients $c_m\in K$; now $X-c_mP^n$ commutes with $P$ and has smaller
+order, and we conclude by induction.
+\end{proof}
+
+\subsection{Monomials and fractional powers}
+Let $P^{1/2}=R^d$; it is the square root of $P$ with leading term that of $W$. For a
+pseudo-differential operator $X$ let $X_+$ be its differential part.
+
+\begin{proposition}\label{prop:frac}
+Let $g=s^d$. Then
+\begin{equation}\label{eq:frac}
+  Q=4^d\binom{2d}{d}^{-1}P^{(2d-1)/2}+S\quad\text{with }\operatorname{ord}S\le 1-2d ,
+  \qquad\text{so}\qquad
+  (P^{(2d-1)/2})_+=\binom{2d}{d}4^{-d}\,Q .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $n=d(2d-1)$. If $X\in E$ satisfies $[P,X]=1$ and has order $i>1-2d$, then by \eqref{eq:schur}
+its leading coefficient is $c\rho^i$ and $X-cR^i$ has smaller order and the same commutator with
+$P$. Starting from $Q$ we obtain constants $c_i$ with
+\[
+  Q=\sum_{i=2-2d}^{n}c_iR^i+S,\qquad \operatorname{ord}S\le1-2d,
+\]
+and the $c_i$ are determined by $Q$. Enlarge $K'$ so that it contains a primitive $d$-th root of
+unity $\zeta$ and a primitive $(2d+1)$-th root of unity $\eta$. Let $\tau$ be the automorphism of
+$E$ with $\tau(z^{1/d})=\zeta z^{1/d}$, $\tau(\partial_z)=\partial_z$, and $\sigma$ the automorphism
+with $\sigma(z^{1/d})=\eta z^{1/d}$, $\sigma(\partial_z)=\eta^{-d}\partial_z$; both preserve orders.
+Then $\tau$ fixes $P$ and $Q$, and $\tau(R)=\zeta^{-1}R$ by the uniqueness of $R$. Since
+$\sigma(z)=\eta^dz$ and $g=s^d$, we get $\sigma(W)=\eta^{-d-d^2}W$ and, because
+$\eta^{-2d-2d^2}=\eta^{-d}$, $\sigma(P)=\eta^{-d}P$; hence $\sigma(R)=\eta^{-1-d}R$. In
+$Q=z+\sum_jh_j(\partial_z)WP^j$ the polynomial $h_j$ is homogeneous of degree $d-1-j$, so every term
+is multiplied by $\eta^{d}$: $\sigma(Q)=\eta^dQ$. Applying $\tau$ and $\sigma$ to the expansion of
+$Q$ and comparing, $c_i\ne0$ forces $\zeta^{-i}=1$ and $\eta^{-i(1+d)}=\eta^{d}$, that is
+\[
+  i\equiv0 \pmod d,\qquad i\equiv1\pmod{2d+1}.
+\]
+These congruences determine $i$ modulo $d(2d+1)$; $i=n$ is a solution, and the next smaller one,
+$n-d(2d+1)=-2d$, is below $2-2d$. So $Q=c_nR^n+S$ with $R^n=P^{(2d-1)/2}$, and $c_n$ is the ratio of
+leading coefficients computed in Section~\ref{sec:orders}.
+\end{proof}
+
+The statement \eqref{eq:frac} was also checked by exact computation for $d\le4$ (script
+\lean{frac\_check.py}). For other $g$ lower fractional powers enter: for $g=s^2-2s+3$ one finds
+$\frac38Q=(P^{3/2})_+-\frac32(P^{1/2})_+$. In \cite{monomial} the case $g=s^d$ is treated in other
+coordinates and with the normalization $[P,Q_{\mathrm{mon}}]=\kappa_d=(-1)^d\binom{2d}{d}4^{-d}$.
+
+\begin{remark}[The case $d=2$]
+Let $x=z^{3/2}$ and $\mathcal D=d/dx=\tfrac23z^{-1/2}\partial_z$. A direct computation gives
+\[
+  z^{-1/4}\Bigl[\bigl(\mathcal D^2+\tfrac{5}{36x^2}\bigr)^2+\tfrac12\bigl(x^{1/3}\mathcal D+\mathcal Dx^{1/3}\bigr)\Bigr]z^{1/4}
+  =\tfrac{16}{81}\,(z^{-1}\partial_z^2)^2+\tfrac23\Bigl(\partial_z+\frac1{2z}\Bigr),
+\]
+which is the operator $P$ for $g=s^2$ up to rescaling $z$ and $P$. The left hand side is an
+operator of order $4$ in $\mathcal D$ with coefficients in $\Q(x^{1/3})$, which is how the pair of
+orders $(4,6)$ was first found.
+\end{remark}
+
+\section{The classical analogue}\label{sec:classical}
+
+On $K[\xi,z,z^{-1}]$ with the bracket $\{a,b\}=a_\xi b_z-a_zb_\xi$, let $g\in K[\xi]$,
+$w=g(\xi)/z$ and $p=\xi+w^2$. Then $d\xi\wedge dz=-g(\xi)\,w^{-2}\,dp\wedge dw$, so
+\[
+  q=-\int g(p-w^2)\,w^{-2}\,dw=z+2\int_0^wg'(p-x^2)\,dx
+\]
+satisfies $\{p,q\}=1$, and $q\in K[\xi,z,z^{-1}]$. If $\deg g=d$, the degrees of $p$ and $q$ in
+$\xi$ are $2d$ and $d(2d-1)$. Substituting $x=tw$ and $w^2=p-\xi$,
+\[
+  q=z+w\cdot2\int_0^1g'\bigl(p+t^2(\xi-p)\bigr)\,dt=z+h(\xi,p)\,w .
+\]
+Thus Theorem~\ref{thm:z} says that the classical formula $q=z+h(\xi,p)\,w$ remains valid for
+operators, with $\xi=\partial_z$, provided $w$ is replaced by $W=z^{-1}g(\partial_z)$, $p$ by
+$P=W^2+\partial_z+\frac1{2z}$, and each monomial $\xi^i\,w\,p^j$ is ordered as $\partial_z^i\,W\,P^j$.
+The term $\frac1{2z}$ is the only quantum correction.
+
+The pair of \cite[Remark~2.7]{GGV} is the case $g=3\xi^2-\frac1{12}$: with $\xi=x^2y+\frac16$ and
+$z=x^{-1}$ their $Q$ is $p-\frac16$ and their $P$ is $q$ (script \lean{classical\_check.py}).
+
+\section{An eigenfunction of \texorpdfstring{$P$}{P}}\label{sec:eigen}
+
+This section explains where the formula for $Q$ comes from. It is not used in the proof and is
+not formalized.
+
+Write a function of $z$ as $\int e^{zs}a(s)\,ds$. On $a$ the operators act by $\partial_z\mapsto s$,
+$z\mapsto-\partial_s$, $z^{-1}\mapsto-J$ with $J=\partial_s^{-1}$, so
+\[
+  W=-J\,g(s),\qquad P=s-\tfrac12J+(Jg(s))^2 .
+\]
+Although $P$ has order $2d$ in $z$, the equation $Pa=\lambda a$ is a second order differential
+equation in $s$. With $u=s-\lambda$ and $b=u^{1/2}a$ it becomes $b''+b=0$ in the variable
+$\tilde\tau=\int g(s)\,u^{-1/2}\,ds$. This gives the solutions
+\[
+  e_\pm=u^{-1/2}\exp(\pm i\,\Theta),\qquad
+  \Theta(s,\lambda)=\int g(s)\,(s-\lambda)^{-1/2}\,ds=\sum_{k=0}^{d}g^{[k]}(\lambda)\,\frac{u^{k+1/2}}{k+\frac12}.
+\]
+Directly: $\partial_s(u^{1/2}e_\pm)=\pm i\,g\,e_\pm$, hence
+\[
+  W\,e_\pm=\pm i\,u^{1/2}e_\pm,\qquad P\,e_\pm=\lambda\,e_\pm .
+\]
+Moreover $\partial_\lambda\Theta=-g(\lambda)u^{-1/2}+\sum_{k\ge1}g^{[k]}(\lambda)\,u^{k-1/2}/(2k-1)$, and a
+short computation gives
+\[
+  (\partial_\lambda-z)\,e_\pm=\pm i\,u^{1/2}\,h(s,\lambda)\,e_\pm=h(s,\lambda)\,W\,e_\pm ,
+\]
+with $h$ as in \eqref{eq:h}. Since $\lambda^jWe_\pm=WP^je_\pm$, the operator $Q=z+\sum_jh_j(s)WP^j$
+satisfies $Qe_\pm=\partial_\lambda e_\pm$, and then $[P,Q]e_\pm=e_\pm$. This argument can be made
+rigorous in the module of formal expressions $r\cdot e_\pm$ with
+$r\in K(i)[\lambda][u^{\pm1/2}]((s^{-1}))$, on which $\partial_s$ is invertible and on which the
+operator algebra acts faithfully for $d\ge1$; we do not carry this out, since
+Section~\ref{sec:proof} gives a direct proof.
+
+In terms of $z$, the functions $\int e^{zs}e_\pm(s,\lambda)\,ds$ (for suitable contours) are
+eigenfunctions of $P$ with eigenvalue $\lambda$ on which $Q$ acts as $\partial_\lambda$.
+
+\begin{remark}[The square is special]
+The classical construction of Section~\ref{sec:classical} works with $w^2$ replaced by $w^k$:
+$p=\xi+w^k$ and $q=z+h^{(k)}(\xi,p)\,w^{k-1}$ with
+$h^{(k)}(s,\lambda)=k\int_0^1g'(\lambda+t^k(s-\lambda))\,t^{k-2}\,dt$ satisfy $\{p,q\}=1$. The
+operator statement does not extend in the same way. For $k=3$ and $g=\xi$ the classical pair is
+$p=\xi+\xi^3z^{-3}$, $q=z+\frac32\xi^2z^{-2}$. With $\theta=z\partial_z$, the operators having the
+same two homogeneous components are $P=z^{-6}p_3(\theta)+z^{-1}(\theta+c)$ and
+$Q=z+z^{-4}q_2(\theta)$ with $p_3$ a monic cubic, $q_2$ a quadratic polynomial and $c$ a constant,
+and for none of them $[P,Q]=1$: the polynomial system for the coefficients has no solution over any
+field of characteristic zero (its Gr\"obner basis is $\{1\}$; script \lean{k3d1.py}). In the
+$s$-representation above, the case $k=2$ is the one in which $Pa=\lambda a$ is a second order
+equation.
+\end{remark}
+
+\begin{remark}[Questions]
+(1) For which pairs of orders $(m,n)$ with $\gcd(m,n)>1$ are there operators with coefficients in
+$K[z,z^{-1}]$, or in the function field of a curve, and nonzero constant commutator? (2) Is there a
+formula for the polynomial $\chi_{z_0}$ of Section~\ref{sec:spectral} for general $d$? (3) Is there a relation to the
+generalized Kontsevich model, whose wave functions are the integrals $\int e^{zs-G(s)/E}ds$
+with $G'=g$, eigenfunctions of $W$?
+\end{remark}
+
+\section{The connection in \texorpdfstring{$\lambda$}{lambda} and its characteristic curve}\label{sec:spectral}
+
+This section is not formalized; the explicit statements were obtained by exact computer algebra
+(scripts in \lean{scripts/spectral}).
+
+\subsection{The matrix $B(\lambda)$}
+Let $A=K[z,z^{-1}][\partial_z]$, let $g$ have degree $d$ and put $p=2d$. Since $\partial_z^iP^m$ has
+order $i+pm$ and its leading coefficient $(a_d^2z^{-2})^m$ is a unit, every $Y\in A$ has a unique
+expansion
+\[
+  Y=\sum_{i=0}^{p-1}\sum_{m\ge0}c_{i,m}\,\partial_z^{\,i}P^m,\qquad c_{i,m}\in K[z,z^{-1}] .
+\]
+Apply this to $Y=\partial_z^{\,r}Q$ for $0\le r<p$, with coefficients $c_{r,i,m}$, and put
+\[
+  B(\lambda)=\Bigl(\sum_mc_{r,i,m}\lambda^m\Bigr)_{0\le r,i<p}\in M_p\bigl(K[z,z^{-1}][\lambda]\bigr).
+\]
+
+\begin{proposition}\label{prop:B}
+\textup{(a)} Let $\psi$ be an element of a left $A$-module with a derivation $\partial_\lambda$
+commuting with $A$, such that $P\psi=\lambda\psi$ and $Q\psi=\partial_\lambda\psi$ (for example the
+functions of Section~\ref{sec:eigen}). Then the vector $\Psi=(\partial_z^{\,r}\psi)_{0\le r<p}$
+satisfies $\partial_\lambda\Psi=B(\lambda)\Psi$.
+
+\textup{(b)} Let $z_0\in K^\times$ and, for $f\in K[[z-z_0]]$, let
+$J_{m,r}(f)=(\partial_z^{\,r}P^mf)(z_0)$ for $m\ge0$, $0\le r<p$. Then $f\mapsto(J_{m,r}(f))_{m,r}$ is
+a bijection from $K[[z-z_0]]$ to the space of all families of scalars, and
+\[
+  J_{m,r}(Pf)=J_{m+1,r}(f),\qquad
+  J_{m,r}(Qf)=\sum_{i,k}c_{r,i,k}(z_0)\,J_{m+k,i}(f)+m\,J_{m-1,r}(f).
+\]
+\end{proposition}
+\begin{proof}
+(a) $\partial_\lambda\partial_z^{\,r}\psi=\partial_z^{\,r}Q\psi=\sum c_{r,i,m}\partial_z^{\,i}P^m\psi
+=\sum c_{r,i,m}\lambda^m\partial_z^{\,i}\psi$. (b) Among the operators $\partial_z^{\,r}P^m$ each
+order $n\ge0$ occurs exactly once, with leading coefficient invertible at $z_0$, which gives the
+bijection. The formula for $Q$ follows from $P^mQ=QP^m+mP^{m-1}$ and the expansion of
+$\partial_z^{\,r}Q$.
+\end{proof}
+
+In the coordinates of (b), $P$ is multiplication by $\lambda$ on generating series in $\lambda$ and
+$Q$ is $B(\lambda)|_{z=z_0}+\partial_\lambda$: a polynomial part commuting with $P$, plus a fixed
+term carrying the commutator. This is the shape of the normal form of a solution of the string
+equation in \cite{Zheglov} (a part commuting with $\partial^p$ plus a ``tail''). We define
+\[
+  \chi_{z_0}(X,\lambda)=\det\bigl(X-B(\lambda)\bigr)\big|_{z=z_0}\in K[X,\lambda].
+\]
+It does not change if the operators $\partial_z^{\,r}$ $(r<p)$ are replaced by linear combinations
+of them with constant coefficients forming an invertible matrix, since then $B$ is conjugated by a
+constant matrix. The \emph{classical} polynomial $\chi^{\rm cl}_{z_0}$ is defined in the same way
+from the commutative pair $p,q$ of Section~\ref{sec:classical}; it equals
+$\prod_i(X-q(\xi_i,z_0))$ over the roots $\xi_i$ of $p(\xi,z_0)=\lambda$, and defines a rational
+curve.
+
+\subsection{Orders $(4,6)$}
+\begin{theorem}\label{thm:curve}
+Let $g=s^2$ and $z_0\in K^\times$. Then
+\[
+  B(\lambda)=\begin{pmatrix}
+   z & 0 & \frac{4(2\lambda z-1)}{3z^2} & \frac{4}{3z}\\[2pt]
+   \frac{4\lambda z+1}{3} & -\frac z3 & -\frac{8\lambda}{3z^2} & \frac{8\lambda}{3z}\\[2pt]
+   \frac{8\lambda^2z}{3} & -\frac{4\lambda z}{3} & -\frac z3 & 0\\[2pt]
+   \frac{8\lambda^2}{3} & \frac{4\lambda(2\lambda z-1)}{3} & -\frac{4\lambda z+1}{3} & -\frac z3
+  \end{pmatrix},
+\]
+and, with $T=X^2-\frac{64}{9}\lambda^3-\frac13z_0^2$,
+\begin{equation}\label{eq:curve}
+  \chi_{z_0}=T^2-\tfrac{8}{27}z_0^3X-\tfrac{4}{27}z_0^4-\tfrac{16}{81}\lambda,
+  \qquad \chi_{z_0}-\chi^{\rm cl}_{z_0}=-\tfrac{16}{81}\lambda .
+\end{equation}
+The affine curve $C_{z_0}:\chi_{z_0}=0$ is singular if and only if $2^43^9z_0^{10}+5^5=0$. For all
+other $z_0\in K^\times$ it is isomorphic to a smooth affine plane quartic with one smooth point at
+infinity, so its completion has genus $3$. The ideal generated by $\chi_{z_0}$ and the four
+$3\times3$ minors of $X-B(\lambda)$ not involving the first column (the first coordinates of the
+vectors in its kernel on $C_{z_0}$) is, over $K(z_0)$, the ideal of colength $3$ generated by
+\begin{equation}\label{eq:div}
+  \lambda(4z_0\lambda+1),\qquad(3X+z_0)(4z_0\lambda+1),\qquad z_0^2(3X+z_0)^2-4\lambda .
+\end{equation}
+Its zeros are the point $(X,\lambda)=(-\frac{z_0}3,0)$ and the two points with
+$\lambda=-\frac1{4z_0}$, $(3X+z_0)^2=-z_0^{-3}$.
+\end{theorem}
+\begin{proof}
+The matrix $B$ and the two polynomials in \eqref{eq:curve} are computed from the definitions
+(\lean{run2.py}). For $z_0\ne0$ the equation $\chi_{z_0}=0$ expresses $X$ as a polynomial in
+$T$ and $\lambda$, so the coordinate ring of $C_{z_0}$ is $K[\lambda,T]$ modulo the quartic
+$\bigl(\tfrac{27}{8z_0^3}\bigr)^2\bigl(T^2-\tfrac{16}{81}\lambda-\tfrac{4}{27}z_0^4\bigr)^2
+=\tfrac{64}{9}\lambda^3+T+\tfrac13z_0^2$. Its projective closure meets the line at infinity only
+in the point $(\lambda:T:W)=(1:0:0)$, where the term $-\frac{64}9\lambda^3W$ shows that it is
+smooth. At a singular point of $\chi_{z_0}=0$ the equations $\partial_X\chi=\partial_\lambda\chi=0$
+give $X=\frac{2z_0^3}{27T}$ and $\lambda^2T=-\frac1{216}$; eliminating $X$, $\lambda$ and $T$
+leaves $z_0^6(2^43^9z_0^{10}+5^5)=0$ (\lean{run5.py}). The statement on the ideal is a Gr\"obner
+basis computation over $\Q(z_0)$ (\lean{run8.py}; also at $z_0=1,2,-\frac35$, \lean{run4.py}).
+\end{proof}
+
+For $g=a_2s^2+a_1s+a_0$ one finds in the same way
+$\chi_{z_0}-\chi^{\rm cl}_{z_0}=-\frac{4}{81}\,a_2\,g'(\lambda)$, with $\chi$ normalized to be monic
+in $X$.
+
+\begin{remark}[Relation to \cite{Zheglov}]
+For the operators of orders $(4,6)$ in the variable $x=z^{3/2}$ (Section~\ref{sec:monomial}) and the
+base point $x_0=1$ we had earlier computed the normal form of \cite{Zheglov} by power series
+methods and obtained the curve
+$-64(X^2-Y^3)^2+6(X^2-Y^3)+X+\frac19Y+\frac3{64}=0$. Up to the constant factor $-\frac{64}{81}$ and
+the substitution $X\mapsto\frac83X$, $\lambda=\frac32Y$ this is $\chi_{1}$ for $g=as^2$,
+$a^2=\frac8{27}$ (script \lean{bmat.py}). We therefore expect that $C_{z_0}$ and the scheme
+\eqref{eq:div} are the spectral curve and the divisor of the commuting operators attached to
+$(P,Q)$ at $z_0$ in \cite{Zheglov}; we have not verified the statement about the divisor, and our
+reading of the normalization of \cite{Zheglov} is recorded in the author's working notes. The curve
+depends on $z_0$: the only evident symmetries are $z_0\mapsto\eta^2z_0$,
+$\lambda\mapsto\eta^{-2}\lambda$, $X\mapsto\eta^2X$ with $\eta^5=1$.
+\end{remark}
+
+\subsection{Higher $d$}
+Introduce a parameter $\hbar$ by $[\partial_z,z]=\hbar$ and $P=W^2+\partial_z+\frac{\hbar}{2z}$;
+with the same formula for $Q$ one has $[P,Q]=\hbar$, and $\chi_{z_0}$ becomes a polynomial in
+$\hbar$ whose constant term is $\chi^{\rm cl}_{z_0}$. Exact computation (\lean{run6.py},
+\lean{run7.py}) gives, for monic $g$:
+\begin{center}\small
+\begin{tabular}{ll}
+$d$ & $\chi_{z_0}-\chi^{\rm cl}_{z_0}$\\ \hline
+$1$ ($g=s+a_0$) & $0$\\
+$2$ (all $g$) & $-\frac{4}{81}\,g'(\lambda)\,\hbar^2$\\
+$3$ (all $g$) & $\hbar^2\chi_2+\frac{8}{15625}\,g''(\lambda)\,\hbar^4$\\
+$4$ ($g=s^4$ and $g=s^4+a_3s^3+a_1s$) & $\hbar^2\chi_2+\hbar^4\chi_4-\frac{96}{5\cdot7^8}\,g^{(3)}(\lambda)\,\hbar^6$\\
+\end{tabular}
+\end{center}
+where $\chi_2,\chi_4$ depend on $X$, $\lambda$ and $z_0$; for $g=s^3$,
+$\chi_2=\frac{16}{3125}\lambda^3(1280\lambda^5-125X^2+2z_0^2)$. Only even powers of $\hbar$ occur; this holds in general (Proposition~\ref{prop:even}). In these
+examples the highest power is $\hbar^{2d-2}$, and its coefficient is a constant multiple of
+$g^{(d-1)}(\lambda)$. We do not know a formula for general $d$.
+
+In the representation of Section~\ref{sec:eigen}, with $w^2=\lambda-s$, the eigenfunctions are
+$\psi=\int\exp(\mathcal S/\hbar)\,dw$ with
+$\mathcal S(w,\lambda)=z\lambda-zw^2+2\int_0^wg(\lambda-x^2)\,dx$, a polynomial of degree $2d+1$
+in $w$; the classical curve is $\partial_w\mathcal S=0$, $X=\partial_\lambda\mathcal S$, and
+$B(\lambda)$ is the matrix of $\hbar\partial_\lambda+\partial_\lambda\mathcal S$ on
+$K[\lambda][w]/(\hbar\partial_w+\partial_w\mathcal S)$ in the basis $(\lambda-w^2)^r$, $0\le r<2d$ (checked for $g=s+a_0$, $s^2+a_1s+a_0$ and $s^3$;
+script \lean{gm\_check.py}).
+
+\subsection{Evenness in $\hbar$}
+Let $A_\hbar$ be the algebra over $K[\hbar]$ generated by $z^{\pm1}$ and $\partial=\partial_z$ with
+$[\partial,z]=\hbar$, and $P$, $Q$ as above, so that $[P,Q]=\hbar$. Let $\alpha$ be the automorphism
+of $A_\hbar$ with $\alpha(z)=z$, $\alpha(\partial)=\partial-\frac{\hbar}{2z}$ (conjugation by
+$z^{1/2}$), and $\tau$ the anti-automorphism with $\tau(z)=z$, $\tau(\partial)=\partial$,
+$\tau(\hbar)=-\hbar$. Then
+\[
+  \widetilde P:=\alpha(P)=\widetilde W^{\,2}+\partial,\qquad
+  \widetilde W:=\alpha(W)=z^{-1/2}g(\partial)\,z^{-1/2},
+\]
+and both are fixed by $\tau$. In this form the term $\frac{\hbar}{2z}$ of $P$ disappears.
+
+\begin{proposition}\label{prop:even}
+For every polynomial $g$ of degree $d\ge1$ and every $z_0\in K^\times$,
+$\chi_{z_0}(X,\lambda;\hbar)=\chi_{z_0}(X,\lambda;-\hbar)$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: $\tau(\widetilde Q)=\widetilde Q$ for $\widetilde Q=\alpha(Q)$.} It is enough to treat
+$g=\sum a_ks^k$ with $a_0,\dots,a_{d-1}$ indeterminates; let
+$R=\Q[a_d^{\pm1},a_0,\dots,a_{d-1},\hbar]$. Applying $\tau$ to $[\widetilde P,\widetilde Q]=\hbar$
+gives $[\widetilde P,\tau(\widetilde Q)]=\hbar$, so $Y=\tau(\widetilde Q)-\widetilde Q$ commutes
+with $\widetilde P$ and, by Proposition~\ref{prop:unique} (over the field of fractions of $R$,
+with $z/\hbar$ and $g/\hbar$ in place of $z$ and $g$), $Y=\sum_jf_j\widetilde P^{\,j}$ with scalars $f_j$. The coefficients of
+$Y$ lie in $\hbar R[z,z^{-1}]$, because $\tau$ is the identity modulo $\hbar$, and the leading
+coefficient of $\widetilde P^{\,j}$ is $(a_dz^{-1})^{2j}$; by descending induction on $j$,
+$f_j\in\hbar R$. Now give weights $2d-1$, $2$, $2d+1$, $2(d-k)$ to $z$, $\partial$, $\hbar$, $a_k$.
+The relations are homogeneous, $\alpha$ and $\tau$ preserve weights, $W$ has weight $1$, $P$ weight
+$2$ and $Q$ weight $2d-1$. Hence $f_j$ is homogeneous of weight $2d-1-2j$. But all generators of
+$R$ have weight $\ge0$, so a nonzero homogeneous element of $\hbar R$ has weight $\ge2d+1$. Thus
+$Y=0$.
+
+\emph{Step 2: the pair of formal adjoints has the same $\chi$.} Let $X\mapsto X^t$ be the
+anti-automorphism $z\mapsto z$, $\partial\mapsto-\partial$, $\hbar\mapsto\hbar$, and let $B^\sharp$
+be the matrix defined as $B$, with $(P^t,Q^t)$ in place of $(P,Q)$ (the definition does not use the
+value of the commutator). For every $X\in A_\hbar$ there is a unique bilinear differential
+expression $C_X$ with $\varphi\cdot X\psi-(X^t\varphi)\cdot\psi=\partial\,C_X(\varphi,\psi)$ (the
+bilinear concomitant); by uniqueness $C_{XY}(\varphi,\psi)=C_X(\varphi,Y\psi)+C_Y(X^t\varphi,\psi)$,
+and $C_X=0$ if $X$ has order $0$. Write
+$C_P(\varphi,\psi)=\sum_{i,j<p}\partial^j\varphi\cdot G_{ji}\cdot\partial^i\psi$; the matrix $G$ has
+entries in $K[\hbar][z,z^{-1}]$, does not involve $\lambda$, and is invertible since its
+anti-diagonal entries are $\pm$ the leading coefficient of $P$ and the entries below it vanish.
+Specialize $\hbar$ to a nonzero value and take, in $K[[z-z_0,\lambda-\lambda_0]]$, a basis
+$\psi_1,\dots,\psi_p$ of solutions of $P\psi=\lambda\psi$, $\hbar\partial_\lambda\psi=Q\psi$, and a
+basis $\varphi_1,\dots,\varphi_p$ of solutions of $P^t\varphi=\lambda\varphi$,
+$\hbar\partial_\lambda\varphi=-Q^t\varphi$ (these exist: the solutions of the first equation form a
+free module of rank $p$ over $K[[\lambda-\lambda_0]]$ on which $\hbar\partial_\lambda-Q$, resp.\
+$\hbar\partial_\lambda+Q^t$, is a connection). Then $C_P(\varphi_l,\psi_k)$ does not depend on $z$,
+and from $C_{PQ}-C_{QP}=C_\hbar=0$,
+\[
+  \hbar\partial_\lambda C_P(\varphi_l,\psi_k)=C_P(\varphi_l,Q\psi_k)-C_P(Q^t\varphi_l,\psi_k)
+  =C_Q(\varphi_l,P\psi_k)-C_Q(P^t\varphi_l,\psi_k)=0 .
+\]
+With the matrices $\Psi=(\partial^i\psi_k)$, $\Phi=(\partial^j\varphi_l)$, which are invertible and
+satisfy $\hbar\partial_\lambda\Psi=B\Psi$, $\hbar\partial_\lambda\Phi=-B^\sharp\Phi$, this reads
+$\Phi^{T}\bigl(GB-(B^\sharp)^{T}G\bigr)\Psi=0$, hence $(B^\sharp)^T=GBG^{-1}$ and
+$\det(X-B^\sharp)=\det(X-B)$.
+
+\emph{Step 3.} Replacing $(P,Q)$ by $(\widetilde P,\widetilde Q)$ conjugates $B$ by a matrix with
+entries in $K[\hbar][z,z^{-1}]$ (the operators $\alpha^{-1}(\partial^r)$ are combinations of the
+$\partial^i$ with such coefficients), so $\chi$ may be computed from
+$(\widetilde P,\widetilde Q)$. Let $\sigma$ be the automorphism $z\mapsto z$,
+$\partial\mapsto-\partial$, $\hbar\mapsto-\hbar$; then $X^t=\sigma(\tau(X))$, so by Step~1
+$\widetilde P^{\,t}=\sigma(\widetilde P)$ and $\widetilde Q^{\,t}=\sigma(\widetilde Q)$. Applying
+$\sigma$ to the expansions of $\partial^r\widetilde Q$ shows that the matrix $B^\sharp$ of
+$(\widetilde P^{\,t},\widetilde Q^{\,t})$ is $S\,B|_{\hbar\to-\hbar}\,S$ with
+$S=\operatorname{diag}((-1)^r)$. With Step~2, $\chi(\hbar)=\chi(-\hbar)$.
+\end{proof}
+
+The statements of Steps 1 and 2 and the conclusion were also checked by exact computation for
+$g=s^2$, $a_2s^2+a_1s+a_0$, $s^3$ and $s^3+a_1s+a_0$ (script \lean{even\_check.py}).
+
+\input{sec_weyl2}
+
+\input{sec_classical_lift}
+
+\input{sec_matrix}
+
+\section{The formalization}\label{sec:lean}
+
+The Lean~4 development (directory \lean{AiryFamily}, Lean \lean{v4.37.0-rc1} with a pinned
+Mathlib) proves:
+
+\begin{quote}
+\lean{GenG.main}: let $K$ be a field of characteristic zero, $A$ a $K$-algebra and
+$D,z,c\in A$ with $zc=1$, $cz=1$, $Dz=zD+1$. For every $g\in K[X]$, the elements $P$
+(\lean{Pop}) and $Q$ (\lean{Qop}) of Theorem~\ref{thm:main} satisfy $PQ-QP=1$.
+\end{quote}
+
+The theorem \lean{GenG.Model.pair} instantiates the statement in $A=\End_\Q(\Q(X))$ with $z$ the
+multiplication by $X$, $c$ the multiplication by $X^{-1}$ and $D=d/dX$, which shows that the
+hypotheses are satisfiable by differential operators. The theorems depend on no axioms beyond the
+three standard ones of Lean and Mathlib (\lean{propext}, \lean{Classical.choice},
+\lean{Quot.sound}).
+
+\begin{center}\small
+\begin{tabular}{lll}
+Statement & File & Lean name\\ \hline
+Proposition \ref{prop:core} & \lean{GenCore} & \lean{core}\\
+$G$, $H$ and \eqref{eq:A} & \lean{GenPoly} & \lean{Hpoly\_eq}, \lean{Hpoly\_eq'}\\
+$\phi$, \eqref{eq:der}, Taylor & \lean{GenPhi} & \lean{phi\_deriv}, \lean{phi\_Gpoly}\\
+Theorem \ref{thm:main} & \lean{GenMain} & \lean{main}\\
+Model in $\End_\Q(\Q(X))$ & \lean{GenModel} & \lean{Model.pair}\\
+Proposition \ref{prop:core2} & \lean{GenDeformCore} & \lean{core\_deform}\\
+Proposition \ref{prop:deform} & \lean{GenDeform} & \lean{deform}\\
+\end{tabular}
+\end{center}
+
+Not formalized: the orders and leading coefficients of $P$ and $Q$ (Section~\ref{sec:monomial};
+orders were checked by exact computation in $17$ examples with $d\le6$, script \lean{closed.py}),
+the integral form of $h$ in \eqref{eq:h}, Propositions~\ref{prop:unique} and~\ref{prop:frac}, and
+Sections~\ref{sec:classical}, \ref{sec:eigen} and~\ref{sec:spectral}, and, in
+Section~\ref{sec:weyl2}, Corollary~\ref{cor:euler} and Theorem~\ref{thm:weyl2}, and all of
+Sections~\ref{sec:classlift} and~\ref{sec:matrix}.
+
+The repository also contains the earlier formalization for $g=s^d$ described in
+\cite{monomial} (the files \lean{Fam*}; the main theorem is \lean{family\_commutator}). It
+proves the existence of $Q$ with $[P,Q]=\kappa_d\neq0$ by solving a chain of difference
+equations. There are also direct verifications of one pair of orders $(4,6)$ and one of orders
+$(6,15)$, in the files \lean{Sigma46All} and \lean{Sigma615All}. These are independent of the
+proof given here.
+
+\subsection*{Acknowledgements}
+The proofs and the Lean formalization were developed with the assistance of Claude (Anthropic).
+The mathematical text has not been refereed.
+
+\begin{thebibliography}{99}
+\bibitem{AMSvM} M.~Adler, A.~Morozov, T.~Shiota, P.~van Moerbeke, \emph{A matrix integral solution
+to $[P,Q]=P$ and matrix Laplace transforms}, arXiv:hep-th/9610137.
+\bibitem{Dixmier} J.~Dixmier, \emph{Sur les alg\`ebres de Weyl}, Bull. Soc. Math. France
+\textbf{96} (1968), 209--242.
+\bibitem{GGV} J.~A.~Guccione, J.~J.~Guccione, C.~Valqui, \emph{On the shape of possible
+counterexamples to the Jacobian conjecture}, J. Algebra \textbf{471} (2017), 13--74;
+arXiv:1401.1784.
+\bibitem{Kiselev} D.~Kiselev, \emph{Formal Weyl pairs and their polynomial obstructions at orders
+$(6,9)$ and $(16,12)$}, manuscript, Zenodo, 6 December 2026.
+\bibitem{KiselevA2} D.~Kiselev, \emph{A proper self-embedding of the second Weyl algebra},
+manuscript, Zenodo, doi:10.5281/zenodo.24897505, 6 December 2026.
+\bibitem{KiselevFamilies} D.~Kiselev, \emph{Stable equivalence of degree-four Weyl division
+inclusions}, working manuscript, December 2026
+(\texttt{github.com/DaniilKi/mathematics-research-notes}, \texttt{papers/15}).
+\bibitem{KBF} A.~Kanel-Belov, T.~Fedorov, \emph{The generalized Dixmier conjecture and the
+two-dimensional Jacobian conjecture}, preprint, arXiv:2610.33919v2, 2026.
+\bibitem{Long} C.~D.~Long, \emph{An explicit counterexample to the rank-two Poisson conjecture},
+preprint, arXiv:2608.23777, 2026.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, Proceedings of CPP
+2020, 367--381.
+\bibitem{monomial} \emph{An explicit family of differential operators of orders $(2d,d(2d-1))$ with
+constant commutator}, companion text in the same repository (\lean{paper/monomial\_case.pdf}).
+\bibitem{Petkov} S.~Petkov, \emph{Minimal quadratic-momentum counterexamples to the two-dimensional
+Dixmier conjecture}, preprint, Hexagon 2612.01605, 11 December 2026.
+\bibitem{Schwarz} A.~Schwarz, \emph{On solutions to the string equation}, Modern Phys. Lett. A
+\textbf{6} (1991), 2713--2725; arXiv:hep-th/9109015.
+\bibitem{Wang} H.~Wang, \emph{Verification code for ``Joint centralizers and finite truncations in
+the second Weyl algebra''}, Zenodo, doi:10.5281/zenodo.25286721, 16 December 2026.
+\bibitem{Zheglov} A.~B.~Zheglov, \emph{The conjecture of Dixmier for the first Weyl algebra is
+true}, preprint, arXiv:2410.06959.
+\end{thebibliography}
+
+\end{document}

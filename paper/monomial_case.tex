@@ -1,0 +1,568 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[Operators of orders $(2d,\,d(2d-1))$ with constant commutator]{An explicit family of differential operators\\ of orders $(2d,\,d(2d-1))$ with constant commutator}
+\author{[author name to be filled in]}
+\date{17 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For every $d\ge 1$ we give ordinary differential operators $P$, $Q$ with coefficients in
+$\Q[z,z^{-1}]$, of orders $2d$ and $d(2d-1)$, such that $[P,Q]$ is the nonzero constant
+$\kappa_d=(-1)^d\binom{2d}{d}4^{-d}$. Here $P=(z^{-1}\partial_z^{\,d})^2+\partial_z+\tfrac1{2z}$ is a
+perturbation of the square of a higher Airy operator. For $d\ge 2$ the orders have greatest common
+divisor $d$ and neither divides the other; $d=2$ gives orders $(4,6)$ and $d=3$ gives $(6,15)$.
+The proof reduces the statement to the solvability, in polynomials, of a chain of first order
+difference equations, and settles it by an explicit description of the cokernels together with a
+trace identity. The existence statement, with $\kappa_d$ given by a recursion, has been formalized in
+Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\noindent\emph{Note (17 December 2026).} This is the earlier write-up of the case $g=s^d$. The main
+text \texttt{paper.pdf} of the repository now proves a more general statement (an arbitrary
+polynomial $g$, with a closed formula for $Q$) by a shorter argument, and answers Question~(2) at
+the end of Section~\ref{sec:z} affirmatively for every $g$. The proof below is independent of that
+argument and is the one formalized in the files \texttt{Fam*.lean}; it is kept for that reason.
+\medskip
+
+\section{Introduction}
+
+Let $K$ be a field of characteristic zero. The equation
+\[
+  [P,Q]=PQ-QP=\text{const}\neq 0
+\]
+for ordinary differential operators $P$, $Q$ is known as the \emph{string equation}. When the
+coefficients are polynomials it is the subject of the Dixmier conjecture for the first Weyl algebra
+\cite{Dixmier}. For coefficients that are formal power series, and coprime orders, the solutions
+were described by Schwarz \cite{Schwarz}. The case of non-coprime orders is less explored: the
+preprint of Zheglov \cite{Zheglov} treats formal power series coefficients for general orders, and
+Kiselev \cite{Kiselev} constructs formal pairs of orders $(6,9)$ and $(16,12)$.
+
+In this note we work with coefficients in the Laurent polynomial ring $\Q[z,z^{-1}]$, that is, with
+differential operators on the torus $\mathbb{G}_m$, and exhibit an explicit infinite family with
+non-coprime orders.
+
+\begin{theorem}\label{thm:z}
+Let $d\ge 1$ and $P=(z^{-1}\partial_z^{\,d})^2+\partial_z+\frac{1}{2z}\in\Q[z,z^{-1}][\partial_z]$.
+There is an operator $Q\in\Q[z,z^{-1}][\partial_z]$ of order $d(2d-1)$ such that
+\[
+  [P,Q]=\kappa_d,\qquad \kappa_d=(-1)^d\binom{2d}{d}4^{-d}\neq 0 .
+\]
+\end{theorem}
+
+The values are $\kappa_1=-\tfrac12$, $\kappa_2=\tfrac38$, $\kappa_3=-\tfrac5{16}$,
+$\kappa_4=\tfrac{35}{128}$. The orders are $(2,1)$, $(4,6)$, $(6,15)$, $(8,28)$, \dots; for $d\ge 2$
+the number $d(2d-1)/(2d)=(2d-1)/2$ is not an integer, so neither order divides the other.
+Theorem~\ref{thm:z} is a restatement of Theorem~\ref{thm:main} below in the coordinate $z$
+(Section~\ref{sec:z}).
+
+We did not find these pairs, or the family, in the literature we consulted; we make no claim of
+a complete survey. Since the coefficients are Laurent polynomials and not polynomials, the
+result has no direct bearing on the Dixmier conjecture. The Poisson analogue is easier, and a
+Laurent polynomial Jacobian pair of degrees $(4,6)$ appears in \cite[Remark~2.7]{GGV}; our pairs
+are quantizations of pairs of that kind (Remark~\ref{rem:classical}).
+
+\subsection*{Method}
+We write operators as $\sum_s u^s f_s(\varphi)$ with $u=z^{-1}$ and $\varphi$ a shifted Euler
+operator, so that $\varphi u=u(\varphi+1)$. Then $P=u^{N}\lambda(\varphi)+u\,r(\varphi)$ has two
+homogeneous components, and $[P,Q]=\kappa$ becomes a triangular system of difference equations
+$T_j\pi_j=\rho_j$ for the polynomial coefficients $\pi_j$ of $Q$ (Section~\ref{sec:reduction}).
+Each $T_j$ is injective and raises degrees by exactly $2d-1$, so it has a cokernel of dimension
+$2d-1$, and the content of the theorem is that every $\rho_j$ lies in the image. We describe the
+image inside a parity class as the common kernel of explicit \emph{chain functionals}
+(Sections~\ref{sec:chains} and~\ref{sec:complete}), and show that these vanish on $\rho_j$ by a
+trace identity (Section~\ref{sec:trace}).
+
+\subsection*{Formalization}
+Theorem~\ref{thm:main}, in the form stated in Section~\ref{sec:lean}, is formalized in Lean~4 using
+Mathlib \cite{mathlib}; see Section~\ref{sec:lean} for the precise statement and for what is not
+covered. The proofs in Sections~\ref{sec:reduction}--\ref{sec:proof} follow the formalization.
+
+\section{Setting and main theorem}\label{sec:setting}
+
+Fix $d\ge 1$ and put
+\[
+  N=2d+2,\qquad n=2d-1,\qquad \sigma_j=(d+1)(2d-1)-j(2d+1)\quad(j\ge 0).
+\]
+Note that $\sigma_{j}=\sigma_{j-1}-(N-1)$ and $\sigma_d=-1$. Let
+\[
+  \beta(\varphi)=\prod_{k=0}^{d-1}(\varphi+k),\qquad
+  \lambda(\varphi)=\beta(\varphi+d+1)\,\beta(\varphi)=\prod_{k\in\mathcal K}(\varphi+k),\qquad
+  r(\varphi)=\tfrac12-\varphi ,
+\]
+where $\mathcal K=\{0,1,\dots,2d\}\setminus\{d\}$. Thus $\lambda$ is monic of degree $2d$ with
+simple roots $-k$, $k\in\mathcal K$.
+
+Let $A$ be a $\Q$-algebra with a unit $u$ and an element $\varphi$ such that
+\begin{equation}\label{eq:rel}
+  \varphi\,u=u\,(\varphi+1).
+\end{equation}
+Then $f(\varphi)\,u^{s}=u^{s}f(\varphi+s)$ for $f\in\Q[\varphi]$, $s\in\Z$, and
+\begin{equation}\label{eq:mult}
+  u^{s}f(\varphi)\cdot u^{t}g(\varphi)=u^{s+t}f(\varphi+t)g(\varphi).
+\end{equation}
+For $s\in\Z$ define the $\Q$-linear operators on $\Q[\varphi]$
+\[
+  (T_sf)(\varphi)=\lambda(\varphi+s)f(\varphi)-f(\varphi+N)\lambda(\varphi),\qquad
+  (U_sf)(\varphi)=r(\varphi+s)f(\varphi)-f(\varphi+1)r(\varphi).
+\]
+By \eqref{eq:mult},
+\begin{equation}\label{eq:comm}
+  [u^{N}\lambda(\varphi),u^{s}f(\varphi)]=u^{s+N}(T_sf)(\varphi),\qquad
+  [u\,r(\varphi),u^{s}f(\varphi)]=u^{s+1}(U_sf)(\varphi).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $d\ge1$. There are unique polynomials $\pi_0,\dots,\pi_d\in\Q[\varphi]$ with
+\begin{equation}\label{eq:rec}
+  \pi_0=\prod_{k=0}^{n-1}\beta\bigl(\varphi+k(d+1)\bigr),\qquad
+  T_{\sigma_j}\pi_j=-U_{\sigma_{j-1}}\pi_{j-1}\quad(1\le j\le d).
+\end{equation}
+They satisfy $\deg\pi_j=(d-j)(2d-1)$, and $\pi_d$ is the constant
+$\kappa_d=(-1)^d\binom{2d}{d}4^{-d}$. Consequently, in every $A$, $u$, $\varphi$ as above, the
+elements
+\[
+  P=u^{N}\lambda(\varphi)+u\,r(\varphi),\qquad Q=\sum_{j=0}^{d}u^{\sigma_j}\pi_j(\varphi)
+\]
+satisfy $[P,Q]=\kappa_d$.
+\end{theorem}
+
+The model to keep in mind is $A=\Q[X,X^{-1}][\theta]$ with $\theta=X\,d/dX$, $u=X$ and
+$\varphi=\theta-\frac{d-1}{2}$; relation \eqref{eq:rel} holds because $\theta X=X(\theta+1)$. In
+this model $P$ and $Q$ are differential operators of orders $2d$ and $\deg\pi_0=d(2d-1)$ whose
+leading coefficients $X^{N}$ and $X^{\sigma_0}$ are units.
+
+\section{Reduction to a chain of difference equations}\label{sec:reduction}
+
+\begin{proposition}[Telescoping]\label{prop:telescope}
+Let $\pi_0,\dots,\pi_j\in\Q[\varphi]$ satisfy $T_{\sigma_0}\pi_0=0$ and, for $1\le i\le j$,
+$T_{\sigma_i}\pi_i+U_{\sigma_{i-1}}\pi_{i-1}=0$. Then
+\[
+  \Bigl[P,\ \sum_{i=0}^{j}u^{\sigma_i}\pi_i(\varphi)\Bigr]
+  =u^{\sigma_j+1}\,(U_{\sigma_j}\pi_j)(\varphi).
+\]
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:comm}, $[P,u^{\sigma_i}\pi_i]=u^{\sigma_i+N}T_{\sigma_i}\pi_i+u^{\sigma_i+1}U_{\sigma_i}\pi_i$,
+and $\sigma_i+N=\sigma_{i-1}+1$. Summing over $i$, the terms cancel in pairs except the last.
+\end{proof}
+
+The first condition holds for $\pi_0$ of \eqref{eq:rec}: with $w=d+1$ one has $\sigma_0=nw$,
+$N=2w$, and both $\lambda(\varphi+\sigma_0)\pi_0(\varphi)$ and $\pi_0(\varphi+N)\lambda(\varphi)$
+equal $\prod_{k=0}^{n+1}\beta(\varphi+kw)$. (In the model, $u^{\sigma_0}\pi_0=L^{n}$ for
+$L=u^{w}\beta(\varphi)$, and $u^N\lambda=L^2$.)
+
+For $j=d$ we have $\sigma_d=-1$; if $\pi_d=\kappa$ is constant then
+$U_{-1}\kappa=\kappa\,(r(\varphi-1)-r(\varphi))=\kappa$, so $[P,Q]=u^{0}\kappa=\kappa$. Hence
+Theorem~\ref{thm:main} follows once we show that the equations \eqref{eq:rec} can be solved in
+polynomials and that $\pi_d$ is the stated constant.
+
+\section{Degrees and injectivity}\label{sec:deg}
+
+\begin{lemma}\label{lem:deg}
+Let $f\in\Q[\varphi]$ have degree at most $e$, with coefficient $f_e$ of $\varphi^e$. Then
+\begin{enumerate}
+\item $\deg T_sf\le e+2d-1$, and the coefficient of $\varphi^{e+2d-1}$ in $T_sf$ is $(2ds-Ne)f_e$;
+\item $\deg U_sf\le e$, and the coefficient of $\varphi^{e}$ in $U_sf$ is $(e-s)f_e$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a polynomial $p$ of degree at most $D$ and $c\in\Z$, the difference $p(\varphi+c)-p(\varphi)$ has
+degree at most $D-1$ with coefficient $Dc\,p_D$ of $\varphi^{D-1}$. Write
+$T_sf=(\lambda(\varphi+s)-\lambda(\varphi))f(\varphi)-(f(\varphi+N)-f(\varphi))\lambda(\varphi)$ and
+compare top coefficients; similarly for $U_s$ with $r$ in place of $\lambda$ (degree $1$, leading
+coefficient $-1$).
+\end{proof}
+
+\begin{lemma}\label{lem:inj}
+For $1\le j\le d$ and every integer $e\ge0$, $2d\sigma_j-Ne\neq0$. Consequently $T_{\sigma_j}$ is
+injective on $\Q[\varphi]$ and raises the degree by exactly $2d-1$.
+\end{lemma}
+
+\begin{proof}
+$2d\sigma_j=Ne$ means $d\sigma_j=(d+1)e$, so $d+1$ divides $\sigma_j$. But
+$\sigma_j=(d+1)(2d-1-2j)+j\equiv j\pmod{d+1}$ and $1\le j\le d$.
+\end{proof}
+
+A direct computation gives, for the numbers $b_j=(d-j)(2d-1)$,
+\begin{equation}\label{eq:lead}
+  2d\sigma_j-Nb_j=-2j,\qquad b_{j-1}-\sigma_{j-1}=-(n-2j+2).
+\end{equation}
+
+\section{Parity}\label{sec:parity}
+
+For $c\in\Z$ let $(\iota_cf)(\varphi)=f(c-\varphi)$. From $\beta(1-d-\varphi)=(-1)^d\beta(\varphi)$
+we get
+\[
+  \lambda(-2d-\varphi)=\lambda(\varphi),\qquad r(1-\varphi)=-r(\varphi).
+\]
+
+\begin{lemma}\label{lem:parity}
+For $s\in\Z$ and $c=2-s$,
+\[
+  T_s\,\iota_c=-\,\iota_{c-N}\,T_s,\qquad U_s\,\iota_c=\iota_{c-1}\,U_s .
+\]
+\end{lemma}
+
+\begin{proof}
+Both are immediate from the two symmetries; for instance
+$(\iota_{c-N}T_sf)(\varphi)=\lambda(c-N-\varphi+s)f(c-N-\varphi)-f(c-\varphi)\lambda(c-N-\varphi)$,
+and $\lambda(c-N+s-\varphi)=\lambda(-2d-\varphi)=\lambda(\varphi)$,
+$\lambda(c-N-\varphi)=\lambda(\varphi+s)$.
+\end{proof}
+
+Put $c_j=2-\sigma_j$, so that $c_{j-1}-1=c_j-N$.
+
+\begin{corollary}\label{cor:parity}
+Suppose $\iota_{c_{j-1}}\pi_{j-1}=\epsilon\,\pi_{j-1}$ with $\epsilon=\pm1$, and let
+$\rho_j=-U_{\sigma_{j-1}}\pi_{j-1}$. Then $\iota_{c_j-N}\rho_j=\epsilon\rho_j$. If moreover
+$1\le j\le d$ and $\pi_j\in\Q[\varphi]$ satisfies $T_{\sigma_j}\pi_j=\rho_j$, then
+$\iota_{c_j}\pi_j=-\epsilon\,\pi_j$.
+\end{corollary}
+
+\begin{proof}
+The first claim is the second identity of Lemma~\ref{lem:parity}. For the second,
+$T_{\sigma_j}(\iota_{c_j}\pi_j)=-\iota_{c_j-N}\rho_j=-\epsilon\rho_j=T_{\sigma_j}(-\epsilon\pi_j)$, and
+$T_{\sigma_j}$ is injective.
+\end{proof}
+
+Since $\iota_{c_0}\pi_0=(-1)^{d}\pi_0$ (use $c_0=-(n-1)(d+1)$, the symmetry of $\beta$, and that $n$
+is odd), induction gives $\iota_{c_j}\pi_j=(-1)^{d+j}\pi_j$ and
+$\iota_{c_j-N}\rho_j=(-1)^{d+j+1}\rho_j$, as long as the $\pi_i$ exist.
+
+\section{Chain functionals}\label{sec:chains}
+
+Fix $1\le j\le d$ and write $\sigma=\sigma_j$. One checks $\sigma=N(d-1-j)+d+1+j$.
+
+\begin{definition}
+A \emph{chain} is a triple $(k_1,k_2,m)$ with $k_1,k_2\in\mathcal K$, $m\in\N$ and
+$k_1-k_2+\sigma=mN$. Put $t=-k_1-\sigma$, so that $\lambda(t+\sigma)=0$ and
+$\lambda(t+mN)=\lambda(-k_2)=0$. The \emph{chain functional} is
+\[
+  \ell(g)=\sum_{i=0}^{m}w_i\,g(t+iN),\qquad
+  w_i=\prod_{l=0}^{i-1}\lambda(t+lN)\cdot\prod_{l=i+1}^{m}\lambda(t+\sigma+lN).
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:chainT}
+$\ell\circ T_\sigma=0$ on $\Q[\varphi]$. Moreover $w_0\neq0$.
+\end{lemma}
+
+\begin{proof}
+$\ell(T_\sigma f)=\sum_i w_i\lambda(t+\sigma+iN)f(t+iN)-\sum_i w_i\lambda(t+iN)f(t+(i+1)N)$. Since
+$w_i\lambda(t+\sigma+iN)=w_{i-1}\lambda(t+(i-1)N)$ for $1\le i\le m$, the sums telescope, and the two
+boundary terms vanish because $\lambda(t+\sigma)=0=\lambda(t+mN)$. For $w_0$: the arguments
+$t+\sigma+lN=-k_1+lN$, $l\ge1$, are positive, and $\lambda$ has no positive roots.
+\end{proof}
+
+Because $|k_1-k_2|\le 2d<N$, there are exactly two types of chains:
+\begin{align*}
+  \text{type 1:}\quad& k_1=k_2+(d+1-j),\quad m=d-j;\\
+  \text{type 2:}\quad& k_2=k_1+(d+1+j),\quad m=d-1-j\qquad(j\le d-1).
+\end{align*}
+Let $a=2-\sigma-N=c_j-N$. The reflection $x\mapsto a-x$ maps the points of the chain $(k_1,k_2,m)$
+onto the points of the chain $(2d-k_2,2d-k_1,m)$; a chain is \emph{self-mirror} if $k_1+k_2=2d$.
+For a self-mirror chain the symmetry of $\lambda$ gives $w_m=w_0$.
+
+We choose one chain from each mirror orbit:
+\begin{align*}
+  S_1&=\{\text{type 1 chains with } 0\le k_2\le\lfloor (d-1+j)/2\rfloor,\ k_2\ne j-1\},\\
+  S_2&=\{\text{type 2 chains with } 0\le k_1\le\lfloor (d-1-j)/2\rfloor\}\quad(j\le d-1),
+\end{align*}
+and $S=S_1\sqcup S_2$. (The excluded value $k_2=j-1$ corresponds to $k_1=d\notin\mathcal K$.)
+Counting gives
+\begin{equation}\label{eq:count}
+  |S|=d-\varepsilon,\qquad \varepsilon=(d+j+1)\bmod 2 .
+\end{equation}
+The points $t+iN$ of a chain lie in the residue class of $-k_2$ modulo $N$, and their reflections in
+the class of $-(2d-k_1)$. One checks from the definitions that for distinct $s,s'\in S$ the numbers
+$k_2(s)$, $k_2(s')$ are distinct and $2d-k_1(s)\ne k_2(s')$; hence the point sets of distinct chains
+of $S$ are disjoint, and the reflection of one never meets another. Finally, a chain of $S$ can be
+self-mirror only if $d+j$ is odd, that is, only if $\varepsilon=0$.
+
+\section{The trace identity}\label{sec:trace}
+
+\begin{proposition}\label{prop:trace}
+Let $\ell$ be the functional of a chain $(k_1,k_2,m)$ for $(d,j)$. There are linear functionals
+$\tau_1,\tau_2,\tau_3,\dots$ on $\Q[\varphi]$ with $\tau_1=0$, $\tau_2=\ell$ and
+\begin{equation}\label{eq:taurec}
+  \tau_{E+2}\circ T_{\sigma+E(N-1)}+\tau_{E+1}\circ U_{\sigma+E(N-1)}=0\qquad(E\ge0).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $x_{k,K}=t+kN-(K-1)(N-1)$ and $y_{i,J}=t+\sigma+(m+1-i)N+(J-1)(N-1)$. We claim that there are
+numbers $a_{k,K}$, $b_{i,J}$ ($0\le k,i\le m+1$, $K,J\ge0$) such that
+\begin{align*}
+  &a_{k,0}=0,\qquad a_{k,1}=\prod_{l<k}\lambda(t+lN),\qquad a_{m+1,K}=0,\\
+  &a_{k+1,K+1}=\lambda(x_{k,K+1})\,a_{k,K+1}+r(x_{k,K})\,a_{k,K}\qquad(k\le m),\\
+  &b_{i,0}=0,\qquad b_{i,1}=\prod_{l<i}\lambda\bigl(t+\sigma+(m-l)N\bigr),\qquad b_{m+1,J}=0,\\
+  &b_{i+1,J+1}=\lambda(y_{i+1,J+1})\,b_{i,J+1}+r(y_{i+1,J+1})\,b_{i,J}\qquad(i\le m).
+\end{align*}
+The columns $K=0,1$ satisfy the recursion, and $a_{m+1,1}=0$ because of the factor
+$\lambda(t+mN)=0$; likewise $b_{m+1,1}$ contains $\lambda(t+\sigma)=0$. For $K+1\ge2$ the column is
+determined from $a_{m+1,K+1}=0$ downwards by
+$a_{k,K+1}=(a_{k+1,K+1}-r(x_{k,K})a_{k,K})/\lambda(x_{k,K+1})$; the division is possible because
+$x_{k,K+1}\le -k_2-(N-1)<-2d$ is not a root of $\lambda$. Similarly for $b$, using
+$y_{i+1,J+1}\ge -k_1+(N-1)>0$.
+
+Define
+\[
+  \tau_E(g)=\sum_{k=0}^{m}\sum_{K=0}^{E}a_{k,K}\,b_{m-k,E-K}\,g(x_{k,K}).
+\]
+Then $\tau_1=0$, and $\tau_2(g)=\sum_k a_{k,1}b_{m-k,1}g(t+kN)=\ell(g)$. To prove \eqref{eq:taurec}
+fix $E$, $f$, put $s=\sigma+E(N-1)$ and
+\[
+  c_k=\sum_{K=0}^{E+2}b_{m+1-k,\,E+2-K}\,f(x_{k,K})\,a_{k,K}\qquad(0\le k\le m+1).
+\]
+Then $c_0=0=c_{m+1}$. For $k\le m$, expand $b_{m+1-k,\cdot}$ in $c_k$ and $a_{k+1,\cdot}$ in
+$c_{k+1}$ by the recursions. Using $y_{m+1-k,\,E+2-K}=x_{k,K}+s$, $x_{k+1,K}=x_{k,K}+N$ and
+$x_{k+1,K+1}=x_{k,K}+1$, a shift of the summation index gives
+\[
+  c_k-c_{k+1}=\sum_{K=0}^{E+2}a_{k,K}b_{m-k,E+2-K}\,(T_sf)(x_{k,K})
+  +\sum_{K=0}^{E+1}a_{k,K}b_{m-k,E+1-K}\,(U_sf)(x_{k,K}).
+\]
+Summing over $k=0,\dots,m$ yields $0=c_0-c_{m+1}=\tau_{E+2}(T_sf)+\tau_{E+1}(U_sf)$.
+\end{proof}
+
+\begin{remark}
+The numbers $a_{k,K}$ and $b_{i,J}$ are the coefficients of $P^kv$ and $\phi P^i$, where $v$ is a
+formal series $\sum_{K\ge1}a_{0,K}\,e_{x_{0,K}}$ infinite in the downward direction with
+$P^{m+1}v=0$, $\phi$ is a covector infinite in the upward direction with $\phi P^{m+1}=0$, and
+$u^sf(\varphi)e_x=f(x)e_{x+s}$. The functional $\tau(Y)=\sum_k\langle\phi P^{m-k},YP^kv\rangle$
+satisfies $\tau([P,Z])=0$, and $\tau_E$ is its homogeneous component. We use the finite form because
+it avoids infinite sums.
+\end{remark}
+
+\begin{corollary}\label{cor:trace}
+Let $1\le j\le d$ and let $\pi_0,\dots,\pi_{j-1}\in\Q[\varphi]$ satisfy $T_{\sigma_0}\pi_0=0$ and
+$T_{\sigma_i}\pi_i+U_{\sigma_{i-1}}\pi_{i-1}=0$ for $1\le i\le j-1$. Then
+$\ell(U_{\sigma_{j-1}}\pi_{j-1})=0$ for every chain functional $\ell$ for $(d,j)$.
+\end{corollary}
+
+\begin{proof}
+Note $\sigma_j+E(N-1)=\sigma_{j-E}$. By \eqref{eq:taurec} with $E=1,2,\dots$ and the recursion,
+\[
+  \tau_2(U_{\sigma_{j-1}}\pi_{j-1})=-\tau_3(T_{\sigma_{j-1}}\pi_{j-1})
+  =\tau_3(U_{\sigma_{j-2}}\pi_{j-2})=\dots=\pm\tau_{j+2}(T_{\sigma_0}\pi_0)=0 .\qedhere
+\]
+\end{proof}
+
+\section{Completeness of the chain functionals}\label{sec:complete}
+
+Fix $1\le j\le d$, and keep $\sigma=\sigma_j$, $a=2-\sigma-N$, $\varepsilon=(d+j+1)\bmod2$.
+
+\begin{proposition}\label{prop:complete}
+Let $g\in\Q[\varphi]$ satisfy $\iota_ag=(-1)^{\varepsilon}g$ and $\ell_s(g)=0$ for all $s\in S$.
+Then $g=T_\sigma f$ for some $f\in\Q[\varphi]$.
+\end{proposition}
+
+\begin{proof}
+Let $W=\{g:\iota_ag=(-1)^\varepsilon g\}$ and let $V\subset W$ be the span of
+$(2\varphi-a)^{2i+\varepsilon}$, $0\le i<d-\varepsilon$; these are the elements of $W$ of degree at
+most $2d-2$, and $\dim V=d-\varepsilon$.
+
+\emph{(a) Division.} Every $g\in W$ can be written as $g=T_\sigma f+v$ with $v\in V$. Indeed, a
+nonzero $g\in W$ has degree $M\equiv\varepsilon\pmod2$. If $M\le2d-2$, subtract a multiple of
+$(2\varphi-a)^M\in V$ to lower the degree. If $M\ge 2d-1$, let $e=M-(2d-1)$ and
+$f_e=(2\varphi-c_j)^e$; by Lemma~\ref{lem:parity}, $T_\sigma f_e\in W$ (as $e+1\equiv\varepsilon$), and
+by Lemmas~\ref{lem:deg} and~\ref{lem:inj} it has degree exactly $M$; subtract a multiple of it. In
+both cases the difference lies in $W$ and has smaller degree (or is zero), and we conclude by
+induction.
+
+\emph{(b) Independence.} For $s\in S$ with base point $t_s$ let $Y_s$ be the set of all points of all
+chains of $S$, with $t_s$ and $a-t_s$ removed, and
+\[
+  g_s=(2\varphi-a)^{\varepsilon}\prod_{y\in Y_s}(\varphi-y)(\varphi-(a-y))\in W .
+\]
+By the disjointness properties of Section~\ref{sec:chains}, all points of a chain $s'\ne s$ lie in
+$Y_s$, so $\ell_{s'}(g_s)=0$. For $s$ itself, the only points of the chain outside $Y_s$ are $t_s$
+and, if $s$ is self-mirror with $m\ge1$, the last point $a-t_s$. Hence $\ell_s(g_s)$ equals
+$w_0g_s(t_s)$, or $w_0g_s(t_s)+w_mg_s(a-t_s)=2w_0g_s(t_s)$ in the self-mirror case (where
+$\varepsilon=0$, $w_m=w_0$ and $g_s(a-t_s)=g_s(t_s)$). In all cases $\ell_s(g_s)\ne0$: we have
+$w_0\ne0$, and $g_s(t_s)\ne0$ because $t_s,a-t_s\notin Y_s$ and, when $\varepsilon=1$, the chain is
+not self-mirror so that $2t_s\ne a$. Therefore $\Phi=(\ell_s)_{s\in S}:W\to\Q^{S}$ is surjective.
+
+\emph{(c) Conclusion.} $\Phi$ vanishes on $T_\sigma(\Q[\varphi])$ by Lemma~\ref{lem:chainT}, so by (a)
+and (b) the restriction $\Phi|_V:V\to\Q^S$ is surjective. Since $\dim V=d-\varepsilon=|S|$ by
+\eqref{eq:count}, it is injective. Now if $g\in W$ and $\Phi(g)=0$, write $g=T_\sigma f+v$; then
+$\Phi(v)=0$, so $v=0$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+We prove by induction on $j\le d$ that $\pi_0,\dots,\pi_j$ exist, that
+$\iota_{c_j}\pi_j=(-1)^{d+j}\pi_j$, and that $\pi_j$ has degree $b_j=(d-j)(2d-1)$ with leading
+coefficient $A_j$, where $A_0=1$ and $A_j=-\dfrac{n-2j+2}{2j}A_{j-1}$.
+
+For $j=0$ this was noted in Sections~\ref{sec:reduction} and~\ref{sec:parity}. Let $1\le j\le d$
+and $\rho_j=-U_{\sigma_{j-1}}\pi_{j-1}$. By Corollary~\ref{cor:parity},
+$\iota_{c_j-N}\rho_j=(-1)^{d+j-1}\rho_j=(-1)^{\varepsilon}\rho_j$. By Corollary~\ref{cor:trace},
+$\ell_s(\rho_j)=0$ for all $s\in S$. By Proposition~\ref{prop:complete}, $\rho_j=T_{\sigma_j}\pi_j$
+for some polynomial $\pi_j$, unique by Lemma~\ref{lem:inj}; its parity follows from
+Corollary~\ref{cor:parity}. By Lemma~\ref{lem:deg}(2), $\rho_j$ has degree at most $b_{j-1}$ with
+coefficient $-(b_{j-1}-\sigma_{j-1})A_{j-1}$, and by Lemmas~\ref{lem:deg}(1) and~\ref{lem:inj},
+$\deg\pi_j=\deg\rho_j-(2d-1)\le b_j$ with $(2d\sigma_j-Nb_j)$ times the coefficient of
+$\varphi^{b_j}$ in $\pi_j$ equal to that coefficient of $\rho_j$. By \eqref{eq:lead} the coefficient is
+$A_j\ne0$.
+
+For $j=d$ we get $b_d=0$, so $\pi_d$ is the constant
+$A_d=\prod_{j=1}^{d}\bigl(-\frac{2d+1-2j}{2j}\bigr)=(-1)^d\frac{(2d-1)!!}{2^d\,d!}
+=(-1)^d\binom{2d}{d}4^{-d}$. Proposition~\ref{prop:telescope} and the computation following it give
+$[P,Q]=\kappa_d$. \qed
+
+\section{The coordinate \texorpdfstring{$z$}{z} and remarks}\label{sec:z}
+
+Take the model $u=X$, $\varphi=\theta-h$, $\theta=X\,d/dX$, $h=\frac{d-1}2$, and put $z=X^{-1}$, so
+$\theta=-z\partial_z$. From $z^d\partial_z^{\,d}=\prod_{k=0}^{d-1}(z\partial_z-k)$ one gets
+\[
+  u^{d+1}\beta(\varphi)=(-1)^d\,z^{-1}\,z^{-h}\partial_z^{\,d}z^{h},\qquad
+  u\,r(\varphi)=z^{-d/2}\,\partial_z\,z^{d/2}.
+\]
+Conjugating by $z^{h}$ (an automorphism of $\Q[z,z^{-1}][\partial_z]$, namely
+$\partial_z\mapsto\partial_z-h/z$) therefore turns $P$ into
+\[
+  z^{h}Pz^{-h}=(z^{-1}\partial_z^{\,d})^2+z^{-1/2}\partial_zz^{1/2}
+  =(z^{-1}\partial_z^{\,d})^2+\partial_z+\frac1{2z},
+\]
+and $Q$ into an element of $\Q[z,z^{-1}][\partial_z]$ of order $d(2d-1)$ whose last component is
+$u^{-1}\pi_d=\kappa_dz$. This proves Theorem~\ref{thm:z}. The operator $z^{-1}\partial_z^{\,d}$ is a
+higher Airy operator: its eigenvalue equation is $\partial_z^{\,d}\psi=Ez\psi$. The pair
+$(\partial_z+\tfrac1{2z},\,z)$ is a Heisenberg pair, and $(P,Q)$ deforms the commuting pair
+$\bigl((z^{-1}\partial_z^{\,d})^2,(z^{-1}\partial_z^{\,d})^{n}\bigr)$ in its direction.
+
+\begin{remark}[Fractional powers]
+$Q$ is the differential part of $P^{n/2}$ in the ring of formal pseudo-differential symbols
+$\sum_s u^sf_s(\varphi)$ with $f_s\in\Q((\varphi^{-1}))$: the homogeneous components of $P^{n/2}$
+satisfy the recursion \eqref{eq:rec}, on which $T_{\sigma_j}$ is still injective, so they coincide
+with $u^{\sigma_j}\pi_j$ for $j\le d$, and the components with $j>d$ have negative order. We have
+checked $Q=(P^{n/2})_+$ by exact computation for $d\le 6$; this identification is not part of the
+formalization.
+\end{remark}
+
+\begin{remark}[Classical analogue]\label{rem:classical}
+On $\Q[\xi,z,z^{-1}]$ with the bracket $\{a,b\}=a_\xi b_z-a_zb_\xi$, let $g\in\Q[\xi]$, $w=g(\xi)/z$
+and $p=\xi+w^2$. Then $d\xi\wedge dz=-g(\xi)\,w^{-2}\,dp\wedge dw$, so
+\[
+  q=-\int g(p-w^2)\,w^{-2}\,dw\qquad(\text{a polynomial in } p,\ w,\ w^{-1})
+\]
+satisfies $\{p,q\}=1$. Moreover $q\in\Q[\xi,z,z^{-1}]$: it is a combination of terms
+$p^{i}w^{2k-1}$ with $k\ge1$, where $w^{2k-1}=g(\xi)^{2k-1}z^{1-2k}$, and of the term
+$g(p)/w=z\,g(\xi+w^2)/g(\xi)=z+\sum_{i\ge1}\frac{1}{i!}g^{(i)}(\xi)\,g(\xi)^{2i-1}z^{1-2i}$. If $\deg g=d$, the degrees of $p$ and
+$q$ in $\xi$ are $2d$ and $d(2d-1)$. The pair of \cite[Remark~2.7]{GGV} is the case
+$g=3\xi^2-\frac1{12}$: with $\xi=x^2y+\frac16$ and $z=x^{-1}$ their $Q$ is $p-\frac16$ and their $P$
+is $q$. For $g=\xi^d$ one has, up to normalization,
+\[
+  q_d=\sum_{j=0}^{d}\binom{d-\frac12}{j}\,\xi^{j}w^{2d-1-2j},\qquad
+  \{p,q_d\}=\binom{d-\frac12}{d}=\binom{2d}{d}4^{-d},
+\]
+the part of $p^{(2d-1)/2}=w^{2d-1}(1+\xi w^{-2})^{d-1/2}$ that is polynomial in $\xi$. This is the
+classical shadow of Theorem~\ref{thm:main}: by the proof in Section~\ref{sec:proof} the leading
+coefficient of $\pi_j$ is $A_j=(-1)^j\binom{d-1/2}{j}$, so replacing every component
+$u^{s}f(\varphi)$ of $P$ and $Q$ by its term of highest degree in $\varphi$, and $u$, $\varphi$ by
+$z^{-1}$, $-z\xi$, gives $p$ and $(-1)^dq_d$. In particular $\kappa_d=(-1)^d\{p,q_d\}$ takes its
+classical value. The content of Theorem~\ref{thm:main} is that the lower order terms can be
+chosen so that the commutator is still constant; we do not know whether this is possible for other
+$g$.
+\end{remark}
+
+\begin{remark}[The case $d=2$]
+Let $x=z^{3/2}$ and $D=d/dx=\tfrac23z^{-1/2}\partial_z$. A direct computation gives
+\[
+  z^{-1/4}\Bigl[\bigl(D^2+\tfrac{5}{36x^2}\bigr)^2+\tfrac12\bigl(x^{1/3}D+Dx^{1/3}\bigr)\Bigr]z^{1/4}
+  =\tfrac{16}{81}\,(z^{-1}\partial_z^2)^2+\tfrac23\Bigl(\partial_z+\frac1{2z}\Bigr),
+\]
+which is the operator $P$ of Theorem~\ref{thm:z} for $d=2$ up to rescaling $z$ and $P$. The left
+hand side is an operator of order $4$ in $D$ with coefficients in $\Q(x^{1/3})$, which is how the
+pair of orders $(4,6)$ was first found. That pair (with commutator $\tfrac14$) and an explicit pair
+of orders $(6,15)$ were verified separately in Lean by direct expansion (files
+\lean{Sigma46All.lean}, \lean{Sigma615All.lean}).
+\end{remark}
+
+\begin{remark}[Questions]
+(1) We do not know for which pairs of orders $(m,n)$ with $\gcd(m,n)>1$ there exist operators with
+coefficients in $\Q[z,z^{-1}]$, or in the function field of a curve, and nonzero constant
+commutator. (2) For which polynomials $g$ does the Poisson pair of
+Remark~\ref{rem:classical} admit a quantization in $\Q[z,z^{-1}][\partial_z]$? (3) It would be interesting to describe the spectral data attached to these pairs by
+the correspondence of \cite{Zheglov}.
+\end{remark}
+
+\section{The formalization}\label{sec:lean}
+
+The Lean~4 development (directory \lean{AiryFamily}, Lean \lean{v4.37.0-rc1} with a pinned
+Mathlib) proves:
+
+\begin{quote}
+\lean{Family.family\_commutator}: for every $d\ge1$ there is a sequence of polynomials
+$\pi:\N\to\Q[X]$ with $\deg\pi_0=d(2d-1)$ such that $A_d\neq0$ and, for every $\Q$-algebra $A$,
+unit $u$ and element $\varphi$ with $\varphi u=u(\varphi+1)$,
+$PQ-QP=A_d$, where $P=u^{N}\lambda(\varphi)+u\,r(\varphi)$ and
+$Q=\sum_{j\le d}u^{\sigma_j}\pi_j(\varphi)$.
+\end{quote}
+
+Here $A_d$ is the number defined by the recursion of Section~\ref{sec:proof} (\lean{Family.Ad}).
+The theorem \lean{Family.family\_model} instantiates the statement in $A=\mathrm{End}_\Q(\Q(X))$ with $u$ the
+multiplication by $X$ and $\varphi=X\,d/dX-\frac{d-1}2$, which shows that the hypotheses are
+satisfiable by differential operators. The theorems depend on no axioms beyond the three standard
+ones of Lean and Mathlib (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}).
+
+\begin{center}
+\begin{tabular}{lll}
+Statement & File & Lean name\\ \hline
+Proposition \ref{prop:telescope} & \lean{FamTelescope} & \lean{telescope}\\
+Lemmas \ref{lem:deg}, \ref{lem:inj} & \lean{Fam41} & \lean{T\_coeff}, \lean{Tj\_inj}\\
+Lemma \ref{lem:parity}, Corollary \ref{cor:parity} & \lean{Fam42} & \lean{Tlam\_refl}, \lean{U\_refl}, \lean{parity\_solution}\\
+Lemma \ref{lem:chainT}, \eqref{eq:count} & \lean{Fam44} & \lean{ellc\_T}, \lean{cw\_zero\_ne}, \lean{card\_S}\\
+Proposition \ref{prop:trace}, Corollary \ref{cor:trace} & \lean{Fam46} & \lean{tau\_rec}, \lean{ellc\_rho}\\
+Proposition \ref{prop:complete} & \lean{Fam45a}, \lean{b}, \lean{c} & \lean{division}, \lean{phi\_diag}, \lean{completeness}\\
+Theorem \ref{thm:main} & \lean{Fam47} & \lean{good\_succ}, \lean{family\_commutator}\\
+\end{tabular}
+\end{center}
+
+Not formalized: the closed form $A_d=(-1)^d\binom{2d}{d}4^{-d}$ (an elementary identity; the values
+$A_2=\frac38$, $A_3=-\frac5{16}$ are checked in Lean), the uniqueness statement of
+Theorem~\ref{thm:main} as such (it is Lemma~\ref{lem:inj}), the change of coordinates of
+Section~\ref{sec:z}, and the identification $Q=(P^{n/2})_+$.
+
+\subsection*{Acknowledgements}
+The proofs and the Lean formalization were developed with the assistance of Claude (Anthropic).
+The mathematical text has not been refereed.
+
+\begin{thebibliography}{9}
+\bibitem{Dixmier} J.~Dixmier, \emph{Sur les alg\`ebres de Weyl}, Bull. Soc. Math. France
+\textbf{96} (1968), 209--242.
+\bibitem{GGV} J.~A.~Guccione, J.~J.~Guccione, C.~Valqui, \emph{On the shape of possible
+counterexamples to the Jacobian conjecture}, J. Algebra \textbf{471} (2017), 13--74;
+arXiv:1401.1784.
+\bibitem{Kiselev} D.~Kiselev, \emph{Formal Weyl pairs and their polynomial obstructions at orders
+$(6,9)$ and $(16,12)$}, manuscript, Zenodo, 6 December 2026.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, Proceedings of CPP
+2020, 367--381.
+\bibitem{Schwarz} A.~Schwarz, \emph{On solutions to the string equation}, Modern Phys. Lett. A
+\textbf{6} (1991), 2713--2725; arXiv:hep-th/9109015.
+\bibitem{Zheglov} A.~B.~Zheglov, \emph{The conjecture of Dixmier for the first Weyl algebra is
+true}, preprint, arXiv:2410.06959.
+\end{thebibliography}
+
+\end{document}
