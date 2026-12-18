@@ -1,5 +1,7 @@
 # Differential operators with commutator 1 attached to a polynomial, fold maps of the plane, and endomorphisms of the second Weyl algebra
 
+Archived on Zenodo: [doi:10.5281/zenodo.25389946](https://doi.org/10.5281/zenodo.25389946) (all versions); version 1.0.0 is doi:10.5281/zenodo.25389947.
+
 Let `g` be any polynomial of degree `d ≥ 1` over a field `K` of characteristic zero. In the ring
 `K[z, z⁻¹][∂]` of differential operators with Laurent polynomial coefficients put
 
