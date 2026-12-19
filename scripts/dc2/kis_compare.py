@@ -2,7 +2,7 @@
 Kiselev's  Z = m (H^2 - 1), K0 = H + a m / 2, A = Z^2 + 24 K0, B = Z A + 12 H Z + 216 y  satisfy
    A = 48 P_g + 24,   B = 216 Q_g + (polynomial in P_g),   g = c * s (s + 1),  c^2 = 1/3,
 where (P_g, Q_g) is the Airy pair of the family.  Checked with fh.py (symbolic g = a2 s^2 + a1 s + a0)."""
-import sys; import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'spectral'))
+import sys; import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sympy as sp, flint, fh
 from fh import mul, add, clean, ONE, hb, w, z
 a0, a1, a2 = sp.symbols('a0 a1 a2')
