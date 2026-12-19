@@ -40,7 +40,7 @@ The mathematical text has not been refereed by a human expert.
 | orders and leading coefficients of `P`, `Q` | written proof; exact computation for 17 polynomials with `d ≤ 6` |
 | the lifting theorem for `A_2` (Theorem 7.6) | written proof only |
 | existence for every `d ≥ 2`, the orders, the index bound (7.7, 7.8, 7.11) | written proofs, resting on Theorem 7.6 |
-| the endomorphisms for `d = 2` and `d = 3` | all six relations of `A_2` verified by exact rational arithmetic (`scripts/dc2/gen.py`); two of the cases also by an independent implementation (`scripts/dc2/verify_A2.py`) |
+| the endomorphisms for `d = 2`, `3` and `4` (seven polynomials `g`) | all six relations of `A_2` verified by exact rational arithmetic (`scripts/dc2/gen.py`); three of the cases, with `d = 2` and `d = 3`, also by an independent implementation (`scripts/dc2/verify_A2.py`) |
 
 We do not know whether the index is exactly `2d`, nor whether the endomorphisms for two different
 degrees `d, d' ≥ 3` are equivalent under automorphisms of `A_2`. We did not find the pairs of orders
@@ -134,8 +134,10 @@ Python 3 with `sympy` and `python-flint`.
 - `scripts/dc2/gen.py v s1 c2 ...`: for `g = s + c2 s² + …` (the last coefficient is solved for) it
   builds all operators over `ℚ` and checks every relation. `gen.py 1 0` is `d = 2`, `g = s + 3s²`
   (about 1 s); `gen.py 1 0 0` is `d = 3`, `g = s − 5s³` (about 100 s); `gen.py 2 0 1` is
-  `g = s + s² + (5/48)s³` (about 80 s). `gen_div.py` checks the divisibility statements only.
-- `scripts/dc2/verify_A2.py`: an independent implementation of the six relations in `A_2`.
+  `g = s + s² + (5/48)s³` (about 80 s); `gen.py 1 0 0 0` is `d = 4`, `g = s + 7s⁴` (about 2 hours).
+  `gen_div.py` checks the divisibility statements only. Output of the two long runs is in `scripts/dc2/logs/`.
+- `scripts/dc2/verify_A2.py`: an independent implementation of the six relations in `A_2`; it reads a
+  file written by `gen.py … --dump` (for `g = s − 5s³` about 100 minutes, log in `scripts/dc2/logs/`).
 - `scripts/dc2/kis_compare.py`: checks `A = 48 P + 24`, `B = 216 Q` for Kiselev's pair (`fh.py` is its
   operator library).
 

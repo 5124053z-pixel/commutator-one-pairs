@@ -1,0 +1,8 @@
+powers of th up to 21 (0s)
+g = -5*s**3 + s  z0 = 4
+terms: D 96624, a 1128, b 29569 ; total degrees 163, 44, 122 (1s)
+[a,b] = 1 (26s)
+[D,f] = 1
+[a,f] = 0   [b,f] = 0
+[D,a] = 0 (138s)
+[D,b] = 0 (5683s)

@@ -1,0 +1,18 @@
+[   0.2s] d = 4  g = 7*s**4 + s  z0 = 6  xi0 = -1  p0 = 0  q0 = 0  k1 = 0
+[   0.2s] theta(Z) = -805*Z**4/93312 + 217*Z**3/1944 - 1003*Z**2/2592
+[   0.2s] W (4, 160, 30) P (8, 912, 60)
+[   2.7s] Q (28, 29869, 210)
+[  14.0s] [P,Q] = hbar : True
+[  14.4s] a in A_2: True  b in A_2: True
+[  14.4s] a (8, 822, 54) b (28, 29434, 207)
+[  25.6s] [a,b] = 1/lam : True
+[ 108.7s] Gamma (36, 61861, 270)
+[ 699.0s] N (36, 61858, 270)
+[ 734.9s] leaf identity lam[N,a] + f^4 ad_s(a) = 0 : True
+[3805.4s] leaf identity lam[N,b] + f^4 ad_s(b) = 0 : True
+[3808.8s] th-orders >= 1 of N divisible by f^4: True
+[3809.1s] n(f) coefficients: [0, 0, 0, -1/2]  order-0 part divisible: True
+[3809.1s] c-hat (36, 59045, 258)
+[3839.1s] [D,a] = 0 : True
+[6943.7s] [D,b] = 0 : True
+[6943.7s] RESULT: PASS

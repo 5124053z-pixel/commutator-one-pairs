@@ -36,7 +36,7 @@ are sent to differential operators of orders $0$, $2d$, $d(2d-1)$ and $d(2d+1)$.
 counterexamples to the Dixmier conjecture for the second Weyl algebra, and the index of the image
 is at least $2d$. The first counterexample, due to Kiselev, is an instance of the construction with $d=2$ and has index $4$. The identity $[P,Q]=1$ is formalized in Lean~4. The theorem on the
 second Weyl algebra is not formalized; it has a written proof and was verified by exact computation
-for $d=2$ and $d=3$.
+for $d=2$, $3$ and $4$.
 \end{abstract}
 
 \maketitle
@@ -98,13 +98,22 @@ which have index $4$, by composing with automorphisms of $A_2$. The images of $\
 $f$ is the image of $x_1$ and $(P,Q)$ is the pair of Theorem~\ref{thm:z} for
 $g=s+(-1)^d(2d-1)s^d$, in the form with $\hbar$ of Section~\ref{sec:spectral}, with $z$,
 $\partial_z$ and $\hbar$ replaced by suitable elements of $A_2$. Such an
-endomorphism is a counterexample to the Dixmier conjecture for $A_2$. The first counterexample is
+endomorphism is a counterexample to the Dixmier conjecture for $A_2$.
+
+The Dixmier conjecture for the $n$-th Weyl algebra implies the Jacobian conjecture in dimension
+$n$, and is implied by the Jacobian conjecture in dimension $2n$ \cite{Tsuchimoto,BKK}. In July
+2026 Alp\"oge gave a counterexample to the Jacobian conjecture in dimension three, and
+counterexamples are now known in every dimension greater than two (see \cite{Gao}); hence the
+Dixmier conjecture fails for the $n$-th Weyl algebra for every $n\ge3$, and the cases $n=1,2$
+remained. For $n=2$ the first counterexample is
 due to Kiselev \cite{KiselevA2} (see also Petkov \cite{Petkov}); it is an instance of
 Theorem~\ref{thm:weyl2} with $d=2$, for $g=s(s+1)/\sqrt3$, and has orders $(0,4,6,10)$
 (Remark~\ref{rem:kiselev}). The general statement,
 Theorem~\ref{thm:weyl2}, applies to every $g$ with a simple root, under conditions that are solved
 by linear equations. We did not find the cases $d\ge3$, or the pairs of Theorem~\ref{thm:z}, in the
-literature; we make no claim of a complete survey.
+literature; we make no claim of a complete survey. The existence and non-surjectivity of
+Kiselev's endomorphism are formalized in Lean \cite{KiselevA2}; for $d\ge3$ no such formalization
+exists (see below).
 
 Since the coefficients in Theorem~\ref{thm:z} are Laurent polynomials, it has no direct bearing on
 the Dixmier conjecture for the first Weyl algebra. Its Poisson analogue is elementary, and a
@@ -115,7 +124,7 @@ classical limit of our pair for $g=3s^2-\frac1{12}$ (Section~\ref{sec:classical}
 Theorem~\ref{thm:main}, the identity $[P,Q]=1$ in an abstract algebra, is formalized in Lean~4 with
 Mathlib \cite{mathlib} (Section~\ref{sec:lean}). Theorem~\ref{thm:weyl2}, on which
 Theorem~\ref{thm:intro2} rests, has a written proof only; the endomorphisms were verified by exact
-computation for $d=2$ and $d=3$ (Section~\ref{sec:weyl2ex}).
+computation for $d=2$, $3$ and $4$ (Section~\ref{sec:weyl2ex}).
 
 \subsection*{Method}
 Let $A$ be the operator algebra. In the ring $\End_K(A)$ the left multiplications $L_a$ commute
@@ -739,8 +748,8 @@ by Proposition~\ref{prop:orders2}.
 \end{proof}
 
 Theorem~\ref{thm:family} rests on Theorem~\ref{thm:weyl2}, whose proof is a written proof. For
-$d=2$ and $d=3$ the endomorphisms of Theorem~\ref{thm:family} were also verified directly
-($g_2=s+3s^2$ and $g_3=s-5s^3$ are the first and the last line of the table below).
+$d=2$, $3$ and $4$ the endomorphisms of Theorem~\ref{thm:family} were also verified directly
+($g_2=s+3s^2$, $g_3=s-5s^3$ and $g_4=s+7s^4$ are lines of the table below).
 
 \begin{corollary}\label{cor:weyl2}
 For $d=2$ and $d=3$ there are polynomials $g$ of degree $d$ and data over $\Q$ satisfying the
@@ -760,11 +769,12 @@ $2$ & $s+\frac35s^2$ & $(2,1,\frac65)$ & $\frac{122}{25}-\frac12f^3$\\
 $2$ & $s+\frac4{15}s^2$ & $(3,\frac12,\frac{35}9)$ & $\frac{29}{100}-\frac12f^3$\\
 $3$ & $s+s^2+\frac{10}{51}s^3$ & $(2,1,\frac6{17})$ & $\frac{4846}{595}-\frac12f^3$\\
 $3$ & $s+s^2+\frac{5}{48}s^3$ & $(2,0,\frac83)$ & $-\frac12f^3$\\
-$3$ & $s-5s^3$ & $(1,0,4)$ & $-\frac12f^3$
+$3$ & $s-5s^3$ & $(1,0,4)$ & $-\frac12f^3$\\
+$4$ & $s+7s^4$ & $(1,0,6)$ & $-\frac12f^3$
 \end{tabular}
 \end{center}
-(with $\lambda_0=1$). In the lines with $s_1=0$ the orders are $(0,4,6,10)$ for $d=2$ and
-$(0,6,15,21)$ for $d=3$; in the line of $s+s^2+\frac5{48}s^3$ $\widehat D-\sigma$ has $11631$ terms and total degree $142$ in
+(with $\lambda_0=1$). In the lines with $s_1=0$ the orders are $(0,4,6,10)$ for $d=2$,
+$(0,6,15,21)$ for $d=3$ and $(0,8,28,36)$ for $d=4$; in the line of $s+s^2+\frac5{48}s^3$ $\widehat D-\sigma$ has $11631$ terms and total degree $142$ in
 $x_1,x_2$. If condition (iii) is dropped, the check $N+n(f)\in f^4C$ fails at the first step and
 all others pass, as Step~4 predicts.
 
@@ -783,7 +793,12 @@ $d=2$ of $\Gamma/\hbar$. So Theorem~\ref{thm:weyl2} for $d=2$ is a reformulation
 construction, and the case $d\ge3$ extends it to the other members of the family. In
 \cite{KiselevFamilies} the scalar $1$ in $Z=y^{-1}(H^2-1)$ is replaced by a polynomial
 $\lambda(r)$, which gives families of endomorphisms, all with the same pair of orders $(4,6)$.
-We did not find endomorphisms with a pair of other orders in the literature we consulted.
+The endomorphisms of Petkov \cite{Petkov} are of a different kind: all four generators are sent to
+operators of order $2$, none of the images has order $0$, and the construction is not based on a
+pair in one variable. We have not examined whether they are related to the endomorphisms of
+Theorem~\ref{thm:family} by automorphisms of $A_2$. Apart from these, we did not find injective,
+non-surjective endomorphisms of $A_2$ of orders other than $(0,4,6,10)$ in the literature we
+consulted.
 \end{remark}
 
 \subsection{The index of the image}
@@ -899,10 +914,10 @@ The repository contains the following scripts; all use exact rational arithmetic
 for $17$ polynomials $g$ with $d\le6$.
 \item \lean{scripts/dc2/gen.py}: for given $(g,v,s_1)$ it builds $P$, $Q$, $a$, $b$, $N$,
 $\widehat D$ and checks $[P,Q]=\hbar$, $a,b\in A_2$, $[a,b]=\lambda_0^{-1}$, the two identities of
-Step~2, $N+n(f)\in f^4C$ and $[\widehat D,a]=[\widehat D,b]=0$. It passes for the five lines of the
-table in Section~\ref{sec:weyl2ex} and for $g_3=s-5s^3$.
+Step~2, $N+n(f)\in f^4C$ and $[\widehat D,a]=[\widehat D,b]=0$. It passes for the seven lines of the
+table in Section~\ref{sec:weyl2ex}.
 \item \lean{scripts/dc2/verify\_A2.py}: an independent implementation of the six relations in
-$A_2$; it passes for $g=s+3s^2$ and for $g=s+s^2+\frac5{48}s^3$.
+$A_2$; it passes for $g=s+3s^2$, for $g=s+s^2+\frac5{48}s^3$ and for $g_3=s-5s^3$.
 \item \lean{scripts/dc2/kis\_compare.py}: the identities of Remark~\ref{rem:kiselev}.
 \end{itemize}
 
@@ -911,8 +926,14 @@ The proofs and the Lean formalization were developed with the assistance of Clau
 The mathematical text has not been refereed.
 
 \begin{thebibliography}{99}
+\bibitem{BKK} A.~Belov-Kanel, M.~Kontsevich, \emph{The Jacobian conjecture is stably equivalent
+to the Dixmier conjecture}, Mosc. Math. J. \textbf{7} (2007), 209--218.
+
 \bibitem{Dixmier} J.~Dixmier, \emph{Sur les alg\`ebres de Weyl}, Bull. Soc. Math. France
 \textbf{96} (1968), 209--242.
+\bibitem{Gao} S.~Gao, \emph{Counterexamples to the Jacobian conjecture in dimensions greater than
+two}, arXiv:2608.00222 (2026).
+
 \bibitem{GGV} J.~A.~Guccione, J.~J.~Guccione, C.~Valqui, \emph{On the shape of possible
 counterexamples to the Jacobian conjecture}, J. Algebra \textbf{471} (2017), 13--74;
 arXiv:1401.1784.
@@ -929,6 +950,9 @@ inclusions}, working manuscript, December 2026
 Dixmier conjecture}, preprint, Hexagon 2612.01605, 11 December 2026.
 \bibitem{Schwarz} A.~Schwarz, \emph{On solutions to the string equation}, Modern Phys. Lett. A
 \textbf{6} (1991), 2713--2725; arXiv:hep-th/9109015.
+\bibitem{Tsuchimoto} Y.~Tsuchimoto, \emph{Endomorphisms of Weyl algebra and $p$-curvatures},
+Osaka J. Math. \textbf{42} (2005), 435--452.
+
 \bibitem{Zheglov} A.~B.~Zheglov, \emph{The conjecture of Dixmier for the first Weyl algebra is
 true}, preprint, arXiv:2410.06959.
 \end{thebibliography}
