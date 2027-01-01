@@ -22,7 +22,9 @@ where `Σ_j h_j(s) λ^j = 2 ∫₀¹ g'(λ + t²(s − λ)) dt`.
    `A_2(ℚ)` under which `x_1, ∂_2, x_2, ∂_1` are sent to differential operators of orders
    `0, 2d, d(2d−1), d(2d+1)` (Theorems 1.2 and 7.8). It is built from the pair for
    `g = s + (−1)^d (2d−1) s^d`. These are counterexamples to the Dixmier conjecture for `A_2`.
-3. The index of the image is at least `2d` (Proposition 7.11).
+3. The left and the right index of the image are exactly `2d`: the lower bound is Proposition 7.11, the
+   upper bound is Theorem 1.1 of A. Maeda, *Index and classical degree for endomorphisms of the second
+   Weyl algebra* (doi:10.5281/zenodo.25416466).
 
 The first counterexample to the Dixmier conjecture for `A_2` is due to D. Kiselev
 (doi:10.5281/zenodo.24897505, 6 December 2026); see also S. Petkov (Hexagon 2612.01605). Kiselev's
@@ -39,13 +41,15 @@ The mathematical text has not been refereed by a human expert.
 | deformations of `g` are inner (Propositions 7.1, 7.2) | formalized in Lean 4 |
 | orders and leading coefficients of `P`, `Q` | written proof; exact computation for 17 polynomials with `d ≤ 6` |
 | the lifting theorem for `A_2` (Theorem 7.6) | written proof only |
-| existence for every `d ≥ 2`, the orders, the index bound (7.7, 7.8, 7.11) | written proofs, resting on Theorem 7.6 |
+| existence for every `d ≥ 2`, the orders, the lower bound for the index (7.7, 7.8, 7.11) | written proofs, resting on Theorem 7.6 |
+| the upper bound for the index | written proof in the companion paper (doi:10.5281/zenodo.25416466), not formalized |
 | the endomorphisms for `d = 2`, `3` and `4` (seven polynomials `g`) | all six relations of `A_2` verified by exact rational arithmetic (`scripts/dc2/gen.py`); three of the cases, with `d = 2` and `d = 3`, also by an independent implementation (`scripts/dc2/verify_A2.py`) |
 
-We do not know whether the index is exactly `2d`, nor whether the endomorphisms for two different
-degrees `d, d' ≥ 3` are equivalent under automorphisms of `A_2`. We did not find the pairs of orders
-`(2d, d(2d−1))` or endomorphisms of `A_2` of index greater than 4 in the literature we consulted; the
-search was not exhaustive.
+Endomorphisms for different degrees `d` are not related by composition with automorphisms of `A_2`
+(Corollary 1.4 of the companion paper). When version 2.1 was written (19 December 2026) we had not found
+the pairs of orders `(2d, d(2d−1))` or endomorphisms of `A_2` of index greater than 4 in the literature we
+consulted; the search was not exhaustive. Kuptsov and Khapilov (arXiv:2612.43062, 26 December 2026) have
+since given a construction which, as they state, contains the family of Theorem 7.8.
 
 The proofs, the computations and the formalization were developed with the assistance of Claude (Anthropic).
 

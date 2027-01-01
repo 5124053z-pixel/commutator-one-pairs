@@ -22,7 +22,7 @@
 \title[Counterexamples to the Dixmier conjecture for $A_2$ of large index]{Counterexamples to the Dixmier conjecture for the second Weyl algebra\\ of arbitrarily large index}
 \author{Akihiro Maeda}
 \email{5124053z@g.hit-u.ac.jp}
-\date{Version 2, December 2026}
+\date{Version 2.2, January 2027}
 
 \begin{document}
 
@@ -33,10 +33,10 @@ $d(2d-1)$, such that $[P,Q]=1$; here $P=W^2+\partial_z+\frac1{2z}$ with $W=z^{-1
 $Q$ is given by a closed formula. From these pairs we construct, for every $d\ge2$, an injective,
 non-surjective endomorphism of the second Weyl algebra over $\mathbb Q$ under which the generators
 are sent to differential operators of orders $0$, $2d$, $d(2d-1)$ and $d(2d+1)$. These are
-counterexamples to the Dixmier conjecture for the second Weyl algebra, and the index of the image
-is at least $2d$. The first counterexample, due to Kiselev, is an instance of the construction with $d=2$ and has index $4$. The identity $[P,Q]=1$ is formalized in Lean~4. The theorem on the
-second Weyl algebra is not formalized; it has a written proof and was verified by exact computation
-for $d=2$, $3$ and $4$.
+counterexamples to the Dixmier conjecture for the second Weyl algebra. The left and the right index of the image
+are exactly $2d$: we prove here that they are at least $2d$, and the upper bound is proved in a companion paper. The first counterexample, due to Kiselev, is an instance of the construction with $d=2$ and has index $4$. The identity $[P,Q]=1$ is formalized in Lean~4. The theorem on the
+second Weyl algebra and the statements on the index are not formalized; they have written proofs, and
+the relations of the endomorphisms were verified by exact computation for $d=2$, $3$ and $4$.
 \end{abstract}
 
 \maketitle
@@ -93,8 +93,10 @@ $\partial_1$ are sent to differential operators of orders
 \end{theorem}
 
 This is Theorem~\ref{thm:family}. By Proposition~\ref{prop:index} the image has index at least
-$2d$, so for $d\ge3$ these endomorphisms cannot be obtained from the endomorphisms of Kiselev,
-which have index $4$, by composing with automorphisms of $A_2$. The images of $\partial_2$ and $x_2$ are $P/f^2$ and $Q/f$, where
+$2d$, and by \cite[Theorem~1.1]{MaedaIndex} the left and the right index are both equal to $2d$. So the endomorphisms for
+different values of $d$ are not related by composition with automorphisms of $A_2$, and for $d\ge3$
+they cannot be obtained in this way from the endomorphisms of Kiselev,
+which have index $4$ by \cite{KiselevA2,KiselevFamilies}. The images of $\partial_2$ and $x_2$ are $P/f^2$ and $Q/f$, where
 $f$ is the image of $x_1$ and $(P,Q)$ is the pair of Theorem~\ref{thm:z} for
 $g=s+(-1)^d(2d-1)s^d$, in the form with $\hbar$ of Section~\ref{sec:spectral}, with $z$,
 $\partial_z$ and $\hbar$ replaced by suitable elements of $A_2$. Such an
@@ -110,10 +112,13 @@ due to Kiselev \cite{KiselevA2} (see also Petkov \cite{Petkov}); it is an instan
 Theorem~\ref{thm:weyl2} with $d=2$, for $g=s(s+1)/\sqrt3$, and has orders $(0,4,6,10)$
 (Remark~\ref{rem:kiselev}). The general statement,
 Theorem~\ref{thm:weyl2}, applies to every $g$ with a simple root, under conditions that are solved
-by linear equations. We did not find the cases $d\ge3$, or the pairs of Theorem~\ref{thm:z}, in the
-literature; we make no claim of a complete survey. The existence and non-surjectivity of
-Kiselev's endomorphism are formalized in Lean \cite{KiselevA2}; for $d\ge3$ no such formalization
-exists (see below).
+by linear equations. When version 2.1 of this paper was written (19 December 2026) we had not found the
+cases $d\ge3$, or the pairs of Theorem~\ref{thm:z}, in the literature; we make no claim of a complete
+survey. Kuptsov and Khapilov \cite{KK} have since given a construction which, as they state, contains
+the family of Theorem~\ref{thm:family} up to automorphisms of $A_2$; we have not checked their proofs. The existence and non-surjectivity of
+Kiselev's endomorphism are formalized in Lean \cite{KiselevA2}; the single endomorphism of
+Theorem~\ref{thm:family} with $d=2$ has since been formalized as well
+(\texttt{github.com/5124053z-pixel/dixmier-a2-lean}). For $d\ge3$ we know of no formalization (see below).
 
 Since the coefficients in Theorem~\ref{thm:z} are Laurent polynomials, it has no direct bearing on
 the Dixmier conjecture for the first Weyl algebra. Its Poisson analogue is elementary, and a
@@ -124,7 +129,10 @@ classical limit of our pair for $g=3s^2-\frac1{12}$ (Section~\ref{sec:classical}
 Theorem~\ref{thm:main}, the identity $[P,Q]=1$ in an abstract algebra, is formalized in Lean~4 with
 Mathlib \cite{mathlib} (Section~\ref{sec:lean}). Theorem~\ref{thm:weyl2}, on which
 Theorem~\ref{thm:intro2} rests, has a written proof only; the endomorphisms were verified by exact
-computation for $d=2$, $3$ and $4$ (Section~\ref{sec:weyl2ex}).
+computation for $d=2$, $3$ and $4$ (Section~\ref{sec:weyl2ex}). The statements on the index have
+written proofs only: the lower bound is Proposition~\ref{prop:index}, and the upper bound is in
+\cite{MaedaIndex}, which uses Theorem~\ref{thm:weyl2} and Lemma~\ref{prop:even} of the present
+paper and, like it, has not been refereed.
 
 \subsection*{Method}
 Let $A$ be the operator algebra. In the ring $\End_K(A)$ the left multiplications $L_a$ commute
@@ -796,9 +804,9 @@ $\lambda(r)$, which gives families of endomorphisms, all with the same pair of o
 The endomorphisms of Petkov \cite{Petkov} are of a different kind: all four generators are sent to
 operators of order $2$, none of the images has order $0$, and the construction is not based on a
 pair in one variable. We have not examined whether they are related to the endomorphisms of
-Theorem~\ref{thm:family} by automorphisms of $A_2$. Apart from these, we did not find injective,
+Theorem~\ref{thm:family} by automorphisms of $A_2$. When version 2.1 was written we had not found, apart from these, injective,
 non-surjective endomorphisms of $A_2$ of orders other than $(0,4,6,10)$ in the literature we
-consulted.
+consulted; see also \cite{KK} and \cite{MaedaLeg}.
 \end{remark}
 
 \subsection{The index of the image}
@@ -867,10 +875,19 @@ right index is at least $2d$; the same argument with $e_i\varpi^i$ gives the lef
 \end{proof}
 
 By \cite{KiselevA2}, the index of Kiselev's endomorphism is $4$, and the endomorphisms of
-\cite{KiselevFamilies} are also of index $4$; we have not verified these two statements. Hence, for $d\ge3$, the endomorphisms of
+\cite{KiselevFamilies} are also of index $4$; we have not verified these two statements. Granting them,
+Proposition~\ref{prop:index} alone shows that for $d\ge3$ the endomorphisms of
 Theorem~\ref{thm:family} cannot be obtained from these by composing with automorphisms of $A_2$.
-We expect that the index is exactly $2d$, but we have not proved the upper bound; in particular we
-do not know whether the endomorphisms for two different values $d,d'\ge3$ are equivalent.
+
+The bound of Proposition~\ref{prop:index} is sharp: under its hypotheses the left index and the
+right index of $\varphi$ are both equal to $2d$ \cite[Theorem~1.1]{MaedaIndex}. The lower bound
+used there is Proposition~\ref{prop:index}; the upper bound does not use it (it uses
+Theorem~\ref{thm:weyl2} and Lemma~\ref{prop:even}) and comes from exact operator identities which
+invert the classical map. Consequently, for $d\ne d'$ there are no
+automorphisms $\alpha,\beta$ of $A_2$ with $\varphi'=\alpha\circ\varphi\circ\beta$, where
+$\varphi,\varphi'$ are endomorphisms as in Proposition~\ref{prop:index} for polynomials of degrees
+$d,d'$ \cite[Corollary~1.4]{MaedaIndex}. (Versions 2.0 and 2.1 of the present paper left the upper
+bound open.)
 
 \section{Formalization and exact computations}\label{sec:lean}
 
@@ -944,10 +961,19 @@ manuscript, Zenodo, doi:10.5281/zenodo.24897505, 6 December 2026.
 \bibitem{KiselevFamilies} D.~Kiselev, \emph{Stable equivalence of degree-four Weyl division
 inclusions}, working manuscript, December 2026
 (\texttt{github.com/DaniilKi/mathematics-research-notes}, \texttt{papers/15}).
+\bibitem{KK} D.~Kuptsov, A.~Khapilov, \emph{Pencils of plane curves, relative de Rham cohomology
+and the failure of the Dixmier conjecture for the second Weyl algebra}, preprint, arXiv:2612.43062,
+26 December 2026.
+\bibitem{MaedaIndex} A.~Maeda, \emph{Index and classical degree for endomorphisms of the second
+Weyl algebra}, preprint, Zenodo, doi:10.5281/zenodo.25416466, 19 December 2026.
+\bibitem{MaedaLeg} A.~Maeda, \emph{Non-surjective endomorphisms of the second Weyl algebra from
+rational Legendrian curves: quantization and existence}, preprint, Zenodo,
+doi:10.5281/zenodo.25456951, version 1.1, December 2026.
 \bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, Proceedings of CPP
 2020, 367--381.
 \bibitem{Petkov} S.~Petkov, \emph{Minimal quadratic-momentum counterexamples to the two-dimensional
-Dixmier conjecture}, preprint, Hexagon 2612.01605, 11 December 2026.
+Dixmier conjecture, four-variable Jacobian conjecture, and Poisson conjecture with full Lean 4 kernel
+verification}, preprint, Hexagon 2612.01605, 14 December 2026.
 \bibitem{Schwarz} A.~Schwarz, \emph{On solutions to the string equation}, Modern Phys. Lett. A
 \textbf{6} (1991), 2713--2725; arXiv:hep-th/9109015.
 \bibitem{Tsuchimoto} Y.~Tsuchimoto, \emph{Endomorphisms of Weyl algebra and $p$-curvatures},
